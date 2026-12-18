@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Amit Raj — Backend &amp; ML Engineer</title>
-  <meta name="description" content="Amit Raj builds backend and machine learning systems. Explore RevoX, AskNeura and OncoScan, from payment guardrails to image classification.">
+  <meta name="description" content="Amit Raj builds backend and machine learning systems. Explore DrishtiSetu, RevoX, AskNeura and more, plus open source fixes for ListenBrainz and DevTrack.">
   <meta name="theme-color" content="#0d0d12">
   <link rel="icon" href="assets/hanafuda.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="assets/marker.woff2" type="font/woff2" crossorigin>
@@ -117,6 +117,13 @@
     <symbol id="codeforces" viewBox="0 0 24 24" stroke="none">
       <rect x="1" y="10" width="6" height="11" rx="1" fill="#ffca56"/><rect x="9" y="3" width="6" height="18" rx="1" fill="#66abfd"/><rect x="17" y="7" width="6" height="14" rx="1" fill="#ff5949"/>
     </symbol>
+    <symbol id="merged" viewBox="0 0 24 24">
+      <circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="16" r="2.5"/>
+      <path d="M6 7.5v9M6 7c0 5 4 9 9.5 9"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 3 21 12 5 21Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="across" viewBox="0 0 24 24"><path d="M2 12h20m-8-8 8 8-8 8"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
   </svg>
   <a href="#projects" class="skip">Skip to projects</a>
   <header>
@@ -164,51 +171,186 @@
     </section>
     <section id="projects" class="chapter" aria-labelledby="projects-title">
       <div class="wrap">
-        <p class="eyebrow">Field reports</p>
-        <h2 id="projects-title">Selected <span>work</span></h2>
+        <div class="gallery-heading">
+          <div>
+            <p class="eyebrow">Projects</p>
+            <h2 id="projects-title">Selected <span>work</span></h2>
+          </div>
+          <div class="shortcuts">
+            <a href="#open-source"><svg aria-hidden="true"><use href="#merged"/></svg> Open source <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/Amit4529?tab=repositories"><svg aria-hidden="true"><use href="#github"/></svg> All repos <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </div>
         <div class="gallery">
-          <article id="revox" class="project">
-            <img src="assets/revox.webp" alt="" loading="lazy">
-            <h3><button aria-controls="notes-0" aria-expanded="true"><span class="ordinal">01</span><span>Revo<em>X</em></span><span class="expand" aria-hidden="true">+</span></button></h3>
-            <div class="notes" id="notes-0">
-              <p class="category">Payment recovery</p>
-              <p>I gave a payment agent eight checks to pass before it can act. When the records disagree, a person takes over.</p>
+          <article class="project" id="drishtisetu" aria-labelledby="drishtisetu-title">
+            <div class="poster">
+              <img src="assets/drishtisetu.webp" alt="" loading="lazy">
+              <span class="issue" aria-hidden="true">01</span>
+              <h3 id="drishtisetu-title">Drishti<em>Setu</em></h3>
+            </div>
+            <div class="synopsis">
+              <p class="category">Retinal imaging</p>
+              <p>Our offline screening prototype flags blurry retinal photos for a retake and sends uncertain cases to a doctor.</p>
+            </div>
+            <div class="project-actions">
               <details>
-                <summary>Technical notes</summary>
-                <p>Razorpay and Twilio webhooks feed a TypeScript backend with 17 REST routes. Eight policy checks and five stages of reconciliation gate each action. Uncertain cases go to a human reviewer.</p>
-                <p>I added Hindi and English settlement calls and wrote 39 automated tests to check when the agent acts and when it steps back.</p>
+                <summary aria-label="Project notes for DrishtiSetu">Project notes <svg aria-hidden="true"><use href="#across"/></svg></summary>
+                <div class="notes">
+                  <p>The MATLAB pipeline checks image quality before two models grade the same retinal photo. If their predictions disagree, the case goes to the review queue.</p>
+                  <p>The Next.js dashboard lets a reviewer compare the original scan with lesion overlays and a heatmap showing where the model focused. DrishtiSetu is a team prototype for screening support.</p>
+                </div>
               </details>
-              <div class="sources"><a href="https://github.com/Amit4529/RevoX"><svg aria-hidden="true"><use href="#github"/></svg> GitHub <svg aria-hidden="true"><use href="#external"/></svg></a></div>
+              <div class="sources">
+                <a href="https://github.com/Amit4529/Drishti-Setu" aria-label="DrishtiSetu source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+              </div>
             </div>
           </article>
-          <article id="askneura" class="project">
-            <img src="assets/askneura.webp" alt="" loading="lazy">
-            <h3><button aria-controls="notes-1" aria-expanded="true"><span class="ordinal">02</span><span>Ask<em>Neura</em></span><span class="expand" aria-hidden="true">+</span></button></h3>
-            <div class="notes" id="notes-1">
+          <article class="project" id="askneura" aria-labelledby="askneura-title">
+            <div class="poster">
+              <img src="assets/askneura.webp" alt="" loading="lazy">
+              <span class="issue" aria-hidden="true">02</span>
+              <h3 id="askneura-title">Ask<em>Neura</em></h3>
+            </div>
+            <div class="synopsis">
               <p class="category">Document search</p>
-              <p>You remember a sentence, but which PDF was it in? I built a search engine that looks across documents by meaning.</p>
+              <p>Remember the sentence but lost the PDF? AskNeura searches across documents by meaning.</p>
+            </div>
+            <div class="project-actions">
               <details>
-                <summary>Technical notes</summary>
-                <p>I extracted text with PyMuPDF, split it into passages with LangChain, then indexed their MiniLM embeddings in FAISS. FastAPI retrieves the closest passages and passes them to Gemini to answer the question.</p>
-                <p>Retrieval took under a second in my multi-document tests. The API runs on Hugging Face Spaces and the React app on Vercel.</p>
+                <summary aria-label="Project notes for AskNeura">Project notes <svg aria-hidden="true"><use href="#across"/></svg></summary>
+                <div class="notes">
+                  <p>I extracted text with PyMuPDF, split it into passages with LangChain and indexed their MiniLM embeddings in FAISS. FastAPI retrieves the closest matches for Gemini to use in its answer.</p>
+                  <p>Retrieval took under a second in my multi-document tests. The API runs on Hugging Face Spaces and the React app on Vercel.</p>
+                </div>
               </details>
-              <div class="sources"><a href="https://github.com/Amit4529/Rag-Project"><svg aria-hidden="true"><use href="#github"/></svg> GitHub <svg aria-hidden="true"><use href="#external"/></svg></a><a href="https://rag-project-phi.vercel.app/">Live demo <svg aria-hidden="true"><use href="#external"/></svg></a></div>
+              <div class="sources">
+                <a href="https://github.com/Amit4529/Rag-Project" aria-label="AskNeura source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+                <a href="https://rag-project-phi.vercel.app/" aria-label="AskNeura live demo"><svg aria-hidden="true"><use href="#play"/></svg> Demo</a>
+              </div>
             </div>
           </article>
-          <article id="oncoscan" class="project">
-            <img src="assets/oncoscan.webp" alt="" loading="lazy">
-            <h3><button aria-controls="notes-2" aria-expanded="true"><span class="ordinal">03</span><span>Onco<em>Scan</em></span><span class="expand" aria-hidden="true">+</span></button></h3>
-            <div class="notes" id="notes-2">
+          <article class="project" id="revox" aria-labelledby="revox-title">
+            <div class="poster">
+              <img src="assets/revox.webp" alt="" loading="lazy">
+              <span class="issue" aria-hidden="true">03</span>
+              <h3 id="revox-title">Revo<em>X</em></h3>
+            </div>
+            <div class="synopsis">
+              <p class="category">Payment recovery</p>
+              <p>I gave a payment agent eight checks to pass before it can act. If the records disagree, a person takes over.</p>
+            </div>
+            <div class="project-actions">
+              <details>
+                <summary aria-label="Project notes for RevoX">Project notes <svg aria-hidden="true"><use href="#across"/></svg></summary>
+                <div class="notes">
+                  <p>Razorpay and Twilio webhooks feed a TypeScript backend with 17 REST routes. Eight policy checks and five stages of reconciliation govern each action.</p>
+                  <p>I added Hindi and English settlement calls and wrote 39 automated tests to check when the agent acts and when it steps back.</p>
+                </div>
+              </details>
+              <div class="sources">
+                <a href="https://github.com/Amit4529/RevoX" aria-label="RevoX source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+              </div>
+            </div>
+          </article>
+          <article class="project" id="oncoscan" aria-labelledby="oncoscan-title">
+            <div class="poster">
+              <img src="assets/oncoscan.webp" alt="" loading="lazy">
+              <span class="issue" aria-hidden="true">04</span>
+              <h3 id="oncoscan-title">Onco<em>Scan</em></h3>
+            </div>
+            <div class="synopsis">
               <p class="category">Computer vision</p>
-              <p>One category had 12,875 images. Another had 239. I trained an eight-class skin lesion classifier around that imbalance.</p>
+              <p>One class had 12,875 images. Another had 239. I trained a skin lesion classifier to handle that imbalance.</p>
+            </div>
+            <div class="project-actions">
               <details>
-                <summary>Technical notes</summary>
-                <p>I paired EfficientNet-B4 image features with patient metadata. During training I sometimes hid that metadata so the model had to learn from the images alone.</p>
-                <p>Across 3,800 held-out images, the research model reached 88.2% eight-class accuracy and a macro F1 of 0.837. The full dataset contained 25,331 images.</p>
+                <summary aria-label="Project notes for OncoScan">Project notes <svg aria-hidden="true"><use href="#across"/></svg></summary>
+                <div class="notes">
+                  <p>I combined EfficientNet-B4 image features with patient metadata. During training I sometimes hid the metadata so the model had to learn from images alone.</p>
+                  <p>The full dataset contained 25,331 images. On 3,800 held-out images, this research model reached 88.2% accuracy across eight classes and a macro F1 of 0.837.</p>
+                </div>
               </details>
-              <div class="sources"><a href="https://github.com/Amit4529/OncoScan---Skin-Cancer-Detection"><svg aria-hidden="true"><use href="#github"/></svg> GitHub <svg aria-hidden="true"><use href="#external"/></svg></a><a href="https://oncoscan-skin-cancer-detection.vercel.app/">Live demo <svg aria-hidden="true"><use href="#external"/></svg></a></div>
+              <div class="sources">
+                <a href="https://github.com/Amit4529/OncoScan---Skin-Cancer-Detection" aria-label="OncoScan source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+                <a href="https://oncoscan-skin-cancer-detection.vercel.app/" aria-label="OncoScan live demo"><svg aria-hidden="true"><use href="#play"/></svg> Demo</a>
+              </div>
             </div>
           </article>
+          <article class="project" id="grieveda" aria-labelledby="grieveda-title">
+            <div class="poster">
+              <img src="assets/grieveda.webp" alt="" loading="lazy">
+              <span class="issue" aria-hidden="true">05</span>
+              <h3 id="grieveda-title">Grie<em>Veda</em></h3>
+            </div>
+            <div class="synopsis">
+              <p class="category">Civic technology</p>
+              <p>One broken streetlight can generate a dozen complaints. GrieVeda lets neighbors back an existing report.</p>
+            </div>
+            <div class="project-actions">
+              <details>
+                <summary aria-label="Project notes for GrieVeda">Project notes <svg aria-hidden="true"><use href="#across"/></svg></summary>
+                <div class="notes">
+                  <p>GrieVeda checks a new report’s location and description against earlier complaints. Residents can upvote a matching issue or submit a new one with photos or video.</p>
+                  <p>The reporting flow routes complaints to the relevant department and lets residents follow the status through resolution.</p>
+                </div>
+              </details>
+              <div class="sources">
+                <a href="https://github.com/Amit4529/GrieVeda" aria-label="GrieVeda source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+              </div>
+            </div>
+          </article>
+          <article class="project" id="multilingo" aria-labelledby="multilingo-title">
+            <div class="poster">
+              <img src="assets/multilingo.webp" alt="" loading="lazy">
+              <span class="issue" aria-hidden="true">06</span>
+              <h3 id="multilingo-title">Multi<em>Lingo</em></h3>
+            </div>
+            <div class="synopsis">
+              <p class="category">Translation</p>
+              <p>Speak a phrase, read it in another language or hear it back. MultiLingo supports more than 20 languages.</p>
+            </div>
+            <div class="project-actions">
+              <details>
+                <summary aria-label="Project notes for MultiLingo">Project notes <svg aria-hidden="true"><use href="#across"/></svg></summary>
+                <div class="notes">
+                  <p>MultiLingo takes typed or spoken input and can detect the source language. People can switch between reading the translation and listening to it.</p>
+                  <p>A separate emoji mode turns a short text message into a sequence of pictograms.</p>
+                </div>
+              </details>
+              <div class="sources">
+                <a href="https://github.com/Amit4529/MultiLingo" aria-label="MultiLingo source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+                <a href="https://multilingoo.netlify.app/" aria-label="MultiLingo live demo"><svg aria-hidden="true"><use href="#play"/></svg> Demo</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="open-source" class="chapter" aria-labelledby="oss-title">
+      <img class="bridge" src="assets/bridge.webp" width="1640" height="670" alt="" loading="lazy">
+      <div class="wrap">
+        <div class="contributions">
+          <p class="eyebrow">2 merged pull requests</p>
+          <h2 id="oss-title">Open <span>source</span></h2>
+          <a class="pull" href="https://github.com/metabrainz/listenbrainz-server/pull/4091">
+            <svg aria-hidden="true"><use href="#merged"/></svg>
+            <div>
+              <h3>ListenBrainz <em>#4091</em></h3>
+              <p>I replaced blank track and artist names with links to MusicBrainz when a listen has an ID but no name.</p>
+              <span>Merged <time datetime="2026-12-08">Dec 8, 2026</time></span>
+            </div>
+            <svg aria-hidden="true"><use href="#external"/></svg>
+          </a>
+          <a class="pull" href="https://github.com/Priyanshu-byte-coder/devtrack/pull/4093">
+            <svg aria-hidden="true"><use href="#merged"/></svg>
+            <div>
+              <h3>DevTrack <em>#4093</em></h3>
+              <p>I fixed skipped weekly and monthly goals by comparing timestamps instead of the date strings returned by PostgreSQL and JavaScript.</p>
+              <span>Merged <time datetime="2026-12-05">Dec 5, 2026</time></span>
+            </div>
+            <svg aria-hidden="true"><use href="#external"/></svg>
+          </a>
+          <a class="history" href="https://github.com/search?q=author%3AAmit4529+is%3Amerged+is%3Apublic+-user%3AAmit4529&amp;type=pullrequests">All merged contributions <svg aria-hidden="true"><use href="#external"/></svg></a>
         </div>
       </div>
     </section>
@@ -335,16 +477,26 @@
       </div>
     </section>
   </main>
-  <dialog aria-label="Site menu">
+  <dialog class="chapters" aria-label="Site menu">
     <button class="close">Close <span aria-hidden="true">×</span></button>
     <nav aria-label="All sections">
       <a href="#home">Home</a>
       <a href="#projects">Selected work</a>
+      <a href="#open-source">Open source</a>
       <a href="#story">About</a>
       <a href="#skills">Skills</a>
       <a href="#achievements">Achievements</a>
       <a href="#contact">Contact</a>
     </nav>
+  </dialog>
+  <dialog class="reader" aria-labelledby="reader-title">
+    <button class="dismiss" aria-label="Close project notes" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="pages" aria-live="polite"></div>
+    <div class="pager">
+      <button class="prev" aria-label="Previous project"><svg aria-hidden="true"><use href="#across"/></svg></button>
+      <span></span>
+      <button class="next" aria-label="Next project"><svg aria-hidden="true"><use href="#across"/></svg></button>
+    </div>
   </dialog>
 </body>
 </html>

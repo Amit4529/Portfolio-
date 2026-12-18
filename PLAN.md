@@ -2,9 +2,9 @@
 
 ## Architecture decided before implementation
 
-Use one static document at the repository root. The first render contains all six chapters, their links and the project summaries. CSS handles the layout and typography. A deferred script progressively enhances navigation, native dialogs and clipboard feedback. A static host can serve these files directly over HTTPS. Local development uses a static server at the repository root. Relative asset paths support a GitHub Pages subdirectory. No runtime packages, tracking, backend or build step.
+Use one static document at the repository root. The first render contains all seven chapters, their links and the project summaries. CSS handles the layout and typography. A deferred script progressively enhances navigation, native dialogs and clipboard feedback. A static host can serve these files directly over HTTPS. Local development uses a static server at the repository root. Relative asset paths support a GitHub Pages subdirectory. No runtime packages, tracking, backend or build step.
 
-- index.html owns the content, source links, accessible headings and metadata. Home, Projects, Story, Skills, Achievements and Contact use permanent fragment links. Let people scroll normally, jump from the header or choose a chapter. The mobile menu uses the same destinations.
+- index.html owns the content, source links, accessible headings and metadata. Home, Projects, Open source, Story, Skills, Achievements and Contact use permanent fragment links. Let people scroll normally, jump from the header or choose a chapter. The mobile menu uses the same destinations.
 - styles.css owns typography, spacing, responsive art direction, brush lettering and illustrations, focus indicators and motion preferences. Maintain a readable layout at 320 CSS pixels and above.
 - script.js owns small interactions. Use native controls, retain keyboard access, support browser history and restore focus when dismissing menus. All résumé and project links should remain usable with scripting disabled.
 - assets/ contains locally hosted WebP illustrations, fonts and licenses, the site emblem and two résumé PDFs. No network font or image dependencies. The plan and source sit together in the checkout.
@@ -13,7 +13,7 @@ Use one static document at the repository root. The first render contains all si
 
 ## Content decisions
 
-Open with the question of when an AI agent should call in a person. Explain the eight checks in RevoX. Give RevoX, AskNeura and OncoScan a problem, technical choice, evidence and source link each. Preserve held-out test context on model results. Explain education, Azure credentials, programming contests and Amazon ML Summer School selection separately. Keep direct email and profile links. Use the original backend and ML PDFs as separate choices. Both include the supplied phone number. The résumés disagree about OncoScan's date, so omit the date from the web copy.
+Open with the question of when an AI agent should call in a person. Explain the eight checks in RevoX. Give each project a concrete problem, technical notes and a repository link. Keep team prototypes distinct from personal contributions. Preserve held-out test context on model results. Explain education, Azure credentials, programming contests and Amazon ML Summer School selection separately. Keep direct email and profile links. Use the original backend and ML PDFs as separate choices. Both include the supplied phone number. The résumés disagree about OncoScan's date, so omit the date from the web copy.
 
 ## Progress
 
@@ -30,7 +30,7 @@ Open with the question of when an AI agent should call in a person. Explain the 
 - [x] Draw an inline fire and water crest around Amit Raj, sweep a diagonal blade of light through the crest, scatter sparks and part the two dark panels. The home text appears as the panels open.
 - [x] Skip the opening on pointer, keyboard or scroll input and for direct chapter links. Avoid replay on browser history traversal.
 - [x] Reveal headings as they enter the viewport. Stagger list rows once. Add short bursts of embers or droplets, a ring around the selected breathing style and a sliding project gallery on wide screens. Keep all character art still.
-- [x] Honor reduced motion throughout. Use native details for both technical notes and résumé choices.
+- [x] Honor reduced motion throughout. Use native details for technical notes without scripting and for résumé choices.
 
 ## First redesign
 
@@ -48,13 +48,23 @@ Open with the question of when an AI agent should call in a person. Explain the 
 - [x] Draw the opening crest in two colors. Stagger the two name strokes, deal the skill panels in sequence, track the pointer for a highlight and flash a glint along the boulder. Show reading progress under navigation on browsers that support scroll timelines.
 - [x] Verify layout, scene selection, the motion sequence, keyboard behavior, PDF requests and reduced motion. Keep the checkout local.
 
+## Selected work and open source
+
+- [x] Lead with [DrishtiSetu](https://github.com/Amit4529/Drishti-Setu), a team prototype. Include [GrieVeda](https://github.com/Amit4529/GrieVeda) and [MultiLingo](https://github.com/Amit4529/MultiLingo) alongside AskNeura, RevoX and OncoScan.
+- [x] Show six illustrated covers with summaries, project notes and direct links. Keep the original project fragments working. Use a native dialog with previous and next buttons, arrow keys, Escape and focus return. With scripting disabled, each card has an inline disclosure.
+- [x] Add an Open source chapter under #open-source, linked from the gallery and menu. Link directly to [ListenBrainz #4091](https://github.com/metabrainz/listenbrainz-server/pull/4091) and [DevTrack #4093](https://github.com/Priyanshu-byte-coder/devtrack/pull/4093). Confirm the author and merge dates against GitHub.
+- [x] Verify code and demo links, signed-out access to the public pull request search, reader controls, keyboard behavior, reduced motion and phone layouts.
+- [x] Keep the changes local.
+
+The two entries and their count are a snapshot of public external merges by Amit4529 on December 18, 2026. Update both together when adding another contribution. The link to all merged contributions opens a live GitHub search. The site makes no GitHub API calls.
+
 ## Local handoff
 
 Open index.html directly in a browser. For HTTP testing, serve this directory using a static server such as "npx serve ." from the repository root. Editing the HTML is sufficient to update a project. Keep the PDF filenames stable when replacing either résumé.
 
-Interaction checks in headless Chrome covered 18 emulated viewport sizes from 320 to 2560 pixels wide, including 390 × 844 and 1440 × 900. No horizontal overflow was detected. Tested opening completion and skipping, section navigation, project expansion, theme changes, Escape and focus return, reduced motion, both PDF responses and access without JavaScript. The email test intercepted the clipboard write to verify the address. External links were retained from the first version. No live inference, sign-ins or physical device testing in this pass.
+Interaction checks in headless Chrome covered 18 emulated viewport sizes from 320 to 2560 pixels wide, including 390 × 844 and 1440 × 900. No horizontal overflow was detected. Tested opening completion and skipping, section navigation, the project reader, theme changes, Escape and focus return, reduced motion, both PDF responses and access without JavaScript. The email test intercepted the clipboard write to verify the address. The six GitHub repositories, three demo landing pages and two pull requests returned HTTP 200. No live inference, sign-ins or physical device testing in this pass.
 
-The Sun scene is 278,216 bytes on desktop and 165,642 bytes on phones. The optional Water scene is 370,152 bytes on desktop and 181,130 bytes on phones. The script is 8,041 bytes. A 1440 × 900 Chrome run transferred about 771 KB of resource bodies before interaction, plus the HTML. The opening lasts 1.7 seconds.
+The Sun scene is 278,216 bytes on desktop and 165,642 bytes on phones. The optional Water scene is 370,152 bytes on desktop and 181,130 bytes on phones. The script is 9,045 bytes. A 1440 × 900 Chrome run transferred about 938 KB of resource bodies before interaction, plus the HTML. The opening lasts 1.7 seconds.
 
 ### Remaining decisions
 
@@ -64,6 +74,17 @@ The Sun scene is 278,216 bytes on desktop and 165,642 bytes on phones. The optio
 ## Artwork record
 
 Generated with the built-in ImageGen tool. Encoded for static delivery as WebP. All paths are relative to E:\Codex\Portfolio-.
+
+### assets/drishtisetu.webp, assets/grieveda.webp and assets/multilingo.webp
+
+Create a sheet of THREE independent, exceptionally beautiful Japanese 2D anime movie stills in the Taisho era world of Demon Slayer. This is for art assets, no typography whatsoever. Stack exactly 3 landscape rectangular scenes vertically on a 9:16 portrait canvas with three horizontal rows. Each full-bleed panel fills exactly 1/3 of total height and all 100% of width, hard straight cuts at y=33.33% and y=66.66%, no gutters. Each is a detailed, lush anime cinematic still life, crisp black ink outlines and beautiful cel shaded render on the objects, strong tonal contrast, layered hand painted backgrounds, exquisite dramatic light and rim lighting, intense saturated colors among dark shadows. Focus is in the center of each panel. No people, no symbols, no legible writing, no type, NO TEXT OR GRAPHICS.
+TOP THIRD: extreme close-up of an antique Japanese black and brass optical camera on a dark wooden table. A massive, magnificent glass camera lens pointing towards the viewer, the focal point, like a shining iris with a delicate vivid glowing orange-red retinal map inside the glass, thin luminous organic branching blood vessels and amber flecks, engraved brass details on the lens, shiny turquoise rim light. Behind it, a rural Japanese clinic with dark teal shoji screens and hazy sunbeams, vivid orange maple leaves. The camera is the hero of the shot. Powerful contrast and brilliant radiant vermilion amber and teal-blue tones.
+MIDDLE THIRD: a crumpled vintage ink town street map unfurled on a wood planning table, a brilliant red pushpin with a lacquered crimson spherical head pinpointing a spot on the map in the foreground, with a strand of red thread tying it to two further red pins. An old brass pocket compass beside the map; blurred emerald Japanese traditional village sloping roofs and brilliant sunlit trees visible through the opening of a wooden house behind. Rich deep emerald green with warm gold highlights. NO labels or writing.
+BOTTOM THIRD: striking still life of an elegant antique brass gramophone with magnificent flared golden horn and black vinyl record in a midnight blue Japanese music room. Luminous ice blue lines of sound emerging from horn like curling ribbon of blue breath, tiny gold glowing particles. Beautiful cool blue nighttime moonlight streaming through decorative lattice window, cherry blossoms in distance. Vivid ultramarine blue and brass gold. No type, no words, no panel borders. Three equally tall horizontal images only.
+
+### assets/bridge.webp
+
+A breathtaking ultrawide 2.45:1 cinematic Taisho Japan night landscape in the style of a high-end Japanese shonen anime movie background, intricately inked, detailed atmospheric hand painting, dark dramatic chiaroscuro. A bright VERMILION arched Japanese footbridge with two glowing amber hanging lanterns leading across mirror-like deep indigo mountain water toward a small traditional hillside village nestled in the trees, blue night mist, distant pine covered mountains, hanging violet wisteria blossoms framing the far left like a curtain. Fine silver moonlight, luminous lilac sky reflected on small ripples in the river. Main point of focus is the bridge with railings and the glowing lanterns fully contained in the LEFT 42% at x=26%, y=61%. A large bright ivory moon rising behind the mountains in upper LEFT quadrant at x=25%. A separate very dark silhouette of thick cedar trees covers the entire right 55 percent of frame in deep nearly black shadow with few details, suitable for adding copy LATER. Softly vignetted edges. Feel of visual kinship, connecting two sides. No people, no characters. Pure edge to edge landscape, absolutely no text, symbols, logos, borders or watermarks.
 
 ### assets/flame.webp, assets/wave.webp, assets/butterfly.webp, assets/thunder.webp, assets/wind.webp
 

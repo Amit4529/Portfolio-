@@ -1,4 +1,4 @@
-const chapters = document.querySelector('dialog');
+const chapters = document.querySelector('.chapters');
 const resume = document.querySelector('.resume');
 const copyEmail = document.querySelector('.copy');
 const statusMessage = document.querySelector('.status');
@@ -89,34 +89,49 @@ async function setStyle(button) {
 }
 for (const button of modes) button.addEventListener('click', () => setStyle(button));
 
-// One project stays expanded. Without scripting, all three remain readable.
-const projects = [...document.querySelectorAll('.project')];
-function selectProject(selected) {
-  for (const project of projects) {
-    const active = selected === project;
-    const button = project.querySelector('button');
-    button.setAttribute('aria-expanded', active);
-    button.setAttribute('aria-disabled', active);
-    project.classList.toggle('active', active);
-    project.querySelector('.notes').hidden = !active;
-    if (!active) project.querySelector('details').open = false;
+// Each project works as a native disclosure until the dialog is available.
+const reader = document.querySelector('.reader');
+if (reader.showModal) {
+  const projects = [...document.querySelectorAll('.project')];
+  const pages = reader.querySelector('.pages');
+  const notes = projects.map(project => project.querySelector('.notes'));
+  let current = 0;
+
+  function showProject(index) {
+    current = (index + projects.length) % projects.length;
+    const project = projects[current];
+    const cover = project.querySelector('.poster').cloneNode(true);
+    cover.querySelector('h3').id = 'reader-title';
+    cover.querySelector('img').loading = 'eager';
+    pages.replaceChildren(cover, notes[current], project.querySelector('.sources').cloneNode(true));
+    reader.querySelector('.pager span').textContent = (current + 1) + ' / ' + projects.length;
+    if (!reader.open) reader.showModal();
+    reader.scrollTop = 0;
   }
-}
-function projectFromHash() {
-  return projects.find(project => '#' + project.id === location.hash);
-}
-selectProject(projectFromHash() || projects[0]);
-window.addEventListener('hashchange', () => {
-  const target = projectFromHash();
-  if (target) selectProject(target);
-});
-for (const project of projects) {
-  project.querySelector('button').addEventListener('click', () => {
-    if (project.classList.contains('active')) return;
-    selectProject(project);
-    if (matchMedia('(max-width:840px)').matches || project.getBoundingClientRect().top < 60) {
-      project.scrollIntoView({ block: 'start' });
-    }
+
+  projects.forEach((project, index) => {
+    const summary = project.querySelector('summary');
+    const button = document.createElement('button');
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-label', summary.getAttribute('aria-label'));
+    button.append(...summary.childNodes);
+    project.querySelector('details').replaceWith(button);
+    button.addEventListener('click', () => showProject(index));
+  });
+
+  reader.querySelector('.dismiss').addEventListener('click', () => reader.close());
+  reader.querySelector('.prev').addEventListener('click', () => showProject(current - 1));
+  reader.querySelector('.next').addEventListener('click', () => showProject(current + 1));
+  reader.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowRight') showProject(current + 1);
+    if (event.key === 'ArrowLeft') showProject(current - 1);
+  });
+  reader.addEventListener('click', event => {
+    if (event.target !== reader) return;
+    const rect = reader.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) reader.close();
   });
 }
 
@@ -139,13 +154,13 @@ if (motion.matches && 'IntersectionObserver' in window) {
       if (!entry.isIntersecting) continue;
       const element = entry.target;
       arrivals.unobserve(element);
-      if (element.matches('.skill, .honors li')) {
+      if (element.matches('.project, .pull, .skill, .honors li')) {
         element.style.setProperty('--stagger', Math.min(index++, 4) * 85 + 'ms');
       }
       element.classList.add('arrived');
     }
   }, { threshold: .12 });
-  const targets = '.chapter .eyebrow, .chapter h2, .gallery, .window, .skill, .stone, .profiles, .honors li';
+  const targets = '.chapter .eyebrow, .chapter h2, .project, .pull, .window, .skill, .stone, .profiles, .honors li';
   for (const element of document.querySelectorAll(targets)) {
     arrivals.observe(element);
   }
