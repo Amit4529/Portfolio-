@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amit Raj — Backend &amp; ML Engineer</title>
+  <meta name="description" content="Amit Raj builds backend and machine learning systems. Explore RevoX, AskNeura and OncoScan, from payment guardrails to image classification.">
+  <meta name="theme-color" content="#0d0d12">
+  <link rel="icon" href="assets/sun.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/marker.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/onest.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
+  <a href="#home" class="skip">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home"><img src="assets/sun.svg" width="42" height="42" alt="">Amit Raj</a>
+      <nav aria-label="Main">
+        <a href="#story">Story</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <details class="resume">
+        <summary class="paint">Résumé <svg aria-hidden="true"><use href="#external"/></svg></summary>
+        <div class="choices">
+          <a href="assets/Amit-Raj-Backend.pdf" target="_blank" rel="noopener">Backend <small>PDF ↗</small></a>
+          <a href="assets/Amit-Raj-ML.pdf" target="_blank" rel="noopener">Machine learning <small>PDF ↗</small></a>
+        </div>
+      </details>
+      <button class="menu" aria-label="Open chapters" data-chapters aria-haspopup="dialog"><svg><use href="#grid"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section id="home" aria-labelledby="title" tabindex="-1">
+      <picture class="scene">
+        <source media="(max-width: 680px)" srcset="assets/dusk-mobile.webp">
+        <img src="assets/dusk.webp" fetchpriority="high" alt="">
+      </picture>
+      <div class="wrap cover">
+        <div class="intro">
+          <p class="eyebrow">Backend &amp; ML Engineer</p>
+          <h1 id="title">Amit <span>Raj</span></h1>
+          <p class="lead">I built an AI agent that runs eight checks before it touches a payment.</p>
+          <div class="actions">
+            <a href="#projects" class="paint primary">View projects <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#story" class="link">My story <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </div>
+        <div class="cover-foot">
+          <button data-chapters aria-haspopup="dialog"><svg aria-hidden="true"><use href="#grid"/></svg> Chapters</button>
+          <a href="#story" class="next" aria-label="Next chapter, my story"><span>01 <i>/</i> 06</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="story" class="chapter" aria-labelledby="story-title">
+      <div class="wrap story-layout">
+        <div class="landscape"><img src="assets/mountain.webp" loading="lazy" alt=""></div>
+        <div>
+          <p class="eyebrow">02 / Story</p>
+          <h2 id="story-title">The <em>edge case</em></h2>
+          <p>On a contest problem, one overlooked edge case costs me a submission. In a payment system, it could cost someone money.</p>
+          <p>That’s the part of engineering I keep coming back to. What should an agent do when the records disagree? How do you train an image classifier when one category has 12,875 examples and another has just 239?</p>
+          <p>I’m Amit, a computer science student at GLA University in Mathura. I like taking a model out of a Python notebook and building the API, tests and fallback paths around it.</p>
+          <div class="education">B.Tech in Computer Science <span>2024–2028 &nbsp; / &nbsp; 8.2 CGPA</span></div>
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="chapter" aria-labelledby="projects-title">
+      <div class="wrap">
+        <p class="eyebrow">03 / Projects</p>
+        <h2 id="projects-title">Mission <em>log</em></h2>
+        <div class="cards">
+          <article>
+            <img src="assets/revox.webp" alt="" loading="lazy">
+            <div class="paper">
+              <div class="field">01 / Payment recovery</div>
+              <h3>RevoX</h3>
+              <p>A payment fails. Should an agent act or hand the case to a person? I built the checks that make that call.</p>
+              <details>
+                <summary>Inside the system</summary>
+                <p>Razorpay and Twilio webhooks feed a TypeScript backend with 17 REST routes. Eight policy checks and five stages of reconciliation gate each action. Uncertain cases go to a human reviewer.</p>
+                <p>I added Hindi and English settlement calls and wrote 39 automated tests to check when the agent acts and when it steps back.</p>
+              </details>
+              <div class="sources"><a href="https://github.com/Amit4529/RevoX">GitHub ↗</a></div>
+            </div>
+          </article>
+          <article>
+            <img src="assets/askneura.webp" alt="" loading="lazy">
+            <div class="paper">
+              <div class="field">02 / Document search</div>
+              <h3>AskNeura</h3>
+              <p>You remember the sentence, but which PDF was it in? AskNeura searches across documents by meaning.</p>
+              <details>
+                <summary>Inside the system</summary>
+                <p>I extracted text with PyMuPDF, split it into passages with LangChain, then indexed their MiniLM embeddings in FAISS. FastAPI retrieves the closest passages and passes them to Gemini to answer the question.</p>
+                <p>Retrieval took under a second in my multi-document tests. The API runs on Hugging Face Spaces and the React app on Vercel.</p>
+              </details>
+              <div class="sources"><a href="https://github.com/Amit4529/Rag-Project">GitHub ↗</a><a href="https://rag-project-phi.vercel.app/">Live demo ↗</a></div>
+            </div>
+          </article>
+          <article>
+            <img src="assets/oncoscan.webp" alt="" loading="lazy">
+            <div class="paper">
+              <div class="field">03 / Computer vision</div>
+              <h3>OncoScan</h3>
+              <p>I trained a model to classify eight types of skin lesions and tested how well it handled the rare ones.</p>
+              <details>
+                <summary>Inside the system</summary>
+                <p>I paired EfficientNet-B4 image features with patient metadata. During training I sometimes hid that metadata so the model had to learn from the images alone.</p>
+                <p>Across 3,800 held-out images, the research model reached 88.2% eight-class accuracy and a macro F1 of 0.837. The full dataset contained 25,331 images.</p>
+              </details>
+              <div class="sources"><a href="https://github.com/Amit4529/OncoScan---Skin-Cancer-Detection">GitHub ↗</a><a href="https://oncoscan-skin-cancer-detection.vercel.app/">Live demo ↗</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="skills" class="chapter" aria-labelledby="skills-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">04 / Skills</p>
+          <h2 id="skills-title">My <em>toolkit</em></h2>
+          <img class="kit-art" src="assets/kit.webp" loading="lazy" alt="">
+        </div>
+        <dl>
+          <div><dt>Backend</dt><dd>TypeScript, Node.js, FastAPI, Next.js, Prisma, PostgreSQL, MongoDB</dd></div>
+          <div><dt>Machine learning</dt><dd>Python, TensorFlow, PyTorch, scikit-learn, NumPy, Pandas</dd></div>
+          <div><dt>Retrieval &amp; agents</dt><dd>LangChain, FAISS, Gemini, retrieval-augmented generation, tool use</dd></div>
+          <div><dt>Deployment</dt><dd>Azure, AWS, Vercel, Hugging Face Spaces, Git</dd></div>
+          <div><dt>Algorithms</dt><dd>Java, Python, C, data structures and competitive programming</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section id="achievements" class="chapter" aria-labelledby="achievements-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">05 / Achievements</p>
+          <h2 id="achievements-title">Training <em>arc</em></h2>
+          <p class="stat">700+ <span>problems solved</span></p>
+          <div class="profiles">
+            <a href="https://leetcode.com/u/Amit0310">LeetCode Knight ↗</a>
+            <a href="https://www.codechef.com/users/amit310">CodeChef 1500+ ↗</a>
+            <a href="https://codeforces.com/profile/Amit310">Codeforces Pupil ↗</a>
+          </div>
+        </div>
+        <dl>
+          <div><dt>Amazon ML Summer School</dt><dd>Selected for the 2026 cohort</dd></div>
+          <div><dt>Smart India Hackathon</dt><dd>First place in the 2025 internal hackathon</dd></div>
+          <div><dt>Shaastra Programming Contest</dt><dd>Finalist at IIT Madras in 2025</dd></div>
+          <div><dt>Microsoft certifications</dt><dd class="profiles">
+            <a href="https://learn.microsoft.com/api/credentials/share/en-in/AmitRaj-2444/50569A1BA9776735?sharingId=14F91E68BBFDCEE8">Azure Developer Associate ↗</a>
+            <a href="https://learn.microsoft.com/api/credentials/share/en-us/AmitRaj-5413/D7106BCDB88596CB?sharingId=C9169B3977CA7388">Azure AI Engineer Associate ↗</a>
+          </dd></div>
+        </dl>
+      </div>
+    </section>
+    <section id="contact" class="chapter" aria-labelledby="contact-title">
+      <img class="vista" src="assets/mountain.webp" alt="" loading="lazy">
+      <div class="wrap">
+        <p class="eyebrow">06 / Contact</p>
+        <h2 id="contact-title">Send a <em>crow</em></h2>
+        <p>Working on a tricky backend or ML problem?<br>Tell me where it breaks.</p>
+        <div class="actions">
+          <a class="paint primary" href="mailto:itsamit310@gmail.com">itsamit310@gmail.com <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <button class="link copy" hidden>Copy email</button>
+        </div>
+        <span class="status" role="status"></span>
+        <footer>
+          <a href="https://github.com/Amit4529">GitHub ↗</a>
+          <a href="https://linkedin.com/in/Amit0310">LinkedIn ↗</a>
+          <a href="#home">Back to top ↑</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+  <dialog aria-labelledby="contents">
+    <button aria-label="Close chapters" class="close"><svg><use href="#close"/></svg></button>
+    <h2 id="contents">Chapters</h2>
+    <nav aria-label="Chapters">
+      <a href="#home">Home</a>
+      <a href="#story">Story</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </dialog>
+</body>
+</html>
