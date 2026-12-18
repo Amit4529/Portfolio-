@@ -40,7 +40,6 @@ if (document.documentElement.classList.contains('opening-active')) {
   }
 }
 
-
 const motes = document.querySelector('.motes');
 function scatterLight() {
   motes.replaceChildren();
@@ -121,6 +120,18 @@ for (const project of projects) {
   });
 }
 
+// Use the card's own coordinates so the highlight stays under the pointer.
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  for (const card of document.querySelectorAll('.skill')) {
+    card.addEventListener('pointermove', event => {
+      if (!motion.matches) return;
+      const box = card.getBoundingClientRect();
+      card.style.setProperty('--x', event.clientX - box.left + 'px');
+      card.style.setProperty('--y', event.clientY - box.top + 'px');
+    });
+  }
+}
+
 if (motion.matches && 'IntersectionObserver' in window) {
   const arrivals = new IntersectionObserver(entries => {
     let index = 0;
@@ -128,13 +139,14 @@ if (motion.matches && 'IntersectionObserver' in window) {
       if (!entry.isIntersecting) continue;
       const element = entry.target;
       arrivals.unobserve(element);
-      if (element.matches('dl > div')) {
-        element.style.setProperty('--stagger', Math.min(index++, 3) * 85 + 'ms');
+      if (element.matches('.skill, .honors li')) {
+        element.style.setProperty('--stagger', Math.min(index++, 4) * 85 + 'ms');
       }
       element.classList.add('arrived');
     }
-  });
-  for (const element of document.querySelectorAll('.chapter .eyebrow, .chapter h2, .gallery, dl > div, .window')) {
+  }, { threshold: .12 });
+  const targets = '.chapter .eyebrow, .chapter h2, .gallery, .window, .skill, .stone, .profiles, .honors li';
+  for (const element of document.querySelectorAll(targets)) {
     arrivals.observe(element);
   }
 }

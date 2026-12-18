@@ -5,10 +5,10 @@
 Use one static document at the repository root. The first render contains all six chapters, their links and the project summaries. CSS handles the layout and typography. A deferred script progressively enhances navigation, native dialogs and clipboard feedback. A static host can serve these files directly over HTTPS. Local development uses a static server at the repository root. Relative asset paths support a GitHub Pages subdirectory. No runtime packages, tracking, backend or build step.
 
 - index.html owns the content, source links, accessible headings and metadata. Home, Projects, Story, Skills, Achievements and Contact use permanent fragment links. Let people scroll normally, jump from the header or choose a chapter. The mobile menu uses the same destinations.
-- styles.css owns typography, spacing, responsive art direction, paper and ink treatments, focus indicators and motion preferences. Maintain a readable layout at 320 CSS pixels and above.
+- styles.css owns typography, spacing, responsive art direction, brush lettering and illustrations, focus indicators and motion preferences. Maintain a readable layout at 320 CSS pixels and above.
 - script.js owns small interactions. Use native controls, retain keyboard access, support browser history and restore focus when dismissing menus. All résumé and project links should remain usable with scripting disabled.
 - assets/ contains locally hosted WebP illustrations, fonts and licenses, the site emblem and two résumé PDFs. No network font or image dependencies. The plan and source sit together in the checkout.
-- Build the home section as a centered title over a full-width landscape. A hanafuda emblem links home. The two breathing styles use separate still illustrations and individual phone compositions. Use Cinzel for display type, Onest for reading and brush lettering for the opening seal. The fullscreen chapter menu uses the earlier sunset portrait. No compulsory intro, background audio or scroll interception.
+- Set the name on the left and the illustration to the right. On narrow phones the name sits below the main subject. A hanafuda emblem links home. The two breathing styles use separate still illustrations and individual phone compositions. Use Permanent Marker for all headings, menu links and the opening seal, with Onest for reading. The Sun palette pairs cream and vermilion. Water uses the same cream with a blue accent. The fullscreen chapter menu uses the earlier sunset portrait. No compulsory intro, background audio or scroll interception.
 - Keep critical loading small. Aim for less than 500 KB for the hero image, below 10 KB for uncompressed JavaScript and below 1 MB for the initial page excluding PDFs. Prioritize the hero, defer later images, reserve their dimensions and load PDFs on request.
 
 ## Content decisions
@@ -27,12 +27,12 @@ Open with the question of when an AI agent should call in a person. Explain the 
 
 ## Motion pass
 
-- [x] Draw an inline flame ring around Amit Raj, sweep a diagonal blade of light through the crest, scatter sparks and part the two dark panels. The home text appears as the panels open.
+- [x] Draw an inline fire and water crest around Amit Raj, sweep a diagonal blade of light through the crest, scatter sparks and part the two dark panels. The home text appears as the panels open.
 - [x] Skip the opening on pointer, keyboard or scroll input and for direct chapter links. Avoid replay on browser history traversal.
 - [x] Reveal headings as they enter the viewport. Stagger list rows once. Add short bursts of embers or droplets, a ring around the selected breathing style and a sliding project gallery on wide screens. Keep all character art still.
 - [x] Honor reduced motion throughout. Use native details for both technical notes and résumé choices.
 
-## Redesign
+## First redesign
 
 - [x] Review the [breathing techniques](https://demonslayer-anime.com/mugentrainarc/character/?chara=01), [Swordsmith Village](https://demonslayer-anime.com/sva/character/), [Hashira Training](https://demonslayer-anime.com/hta/introduction/) and [Kasugai crows](https://demonslayer-anime.com/infinitycastle/character/) in the official anime guides.
 - [x] Replace the left-hand introduction and separate portrait with a centered poster. Load Sun first, then decode Water when requested. Preserve the current illustration until the new one is ready.
@@ -40,13 +40,21 @@ Open with the question of when an AI agent should call in a person. Explain the 
 - [x] Give the About chapter a circular landscape and a paper background. Group skills in The forge, achievements in Training arc and contact under Send a crow. Keep clear navigation labels for people unfamiliar with the story.
 - [x] Check narrow and landscape phones, tablets and ultrawide screens. Capture both styles and the full page. Commit locally.
 
+## Brush lettering and chapter redesign
+
+- [x] Match the screenshot using the same local Permanent Marker font, two lines, a slight angle, cream #fff1d9 and vermilion #ff5937. Keep the hero art, change its framing and use a subtle checkered texture.
+- [x] Give each of the five skill groups a separate illustration and an inline SVG icon. Make every tool readable without a click. On small screens turn the five columns into a single stack.
+- [x] Replace the training section with the split boulder, the 700+ milestone, three linked contest profiles, four highlights and both linked Microsoft credentials.
+- [x] Draw the opening crest in two colors. Stagger the two name strokes, deal the skill panels in sequence, track the pointer for a highlight and flash a glint along the boulder. Show reading progress under navigation on browsers that support scroll timelines.
+- [x] Verify layout, scene selection, the motion sequence, keyboard behavior, PDF requests and reduced motion. Keep the checkout local.
+
 ## Local handoff
 
 Open index.html directly in a browser. For HTTP testing, serve this directory using a static server such as "npx serve ." from the repository root. Editing the HTML is sufficient to update a project. Keep the PDF filenames stable when replacing either résumé.
 
-Interaction checks in headless Chrome covered 12 emulated viewport sizes from 320 to 2560 pixels wide, including 390 × 844 and 1440 × 900. No horizontal overflow was detected. Tested opening completion and skipping, section navigation, project expansion, theme changes, Escape and focus return, reduced motion, both PDF responses and access without JavaScript. The email test intercepted the clipboard write to verify the address. External links were retained from the first version. No live inference, sign-ins or physical device testing in this pass.
+Interaction checks in headless Chrome covered 18 emulated viewport sizes from 320 to 2560 pixels wide, including 390 × 844 and 1440 × 900. No horizontal overflow was detected. Tested opening completion and skipping, section navigation, project expansion, theme changes, Escape and focus return, reduced motion, both PDF responses and access without JavaScript. The email test intercepted the clipboard write to verify the address. External links were retained from the first version. No live inference, sign-ins or physical device testing in this pass.
 
-The Sun scene is 278,216 bytes on desktop and 165,642 bytes on phones. The optional Water scene is 370,152 bytes on desktop and 181,130 bytes on phones. The script is under 8 KB. A 1440 × 900 Chrome run transferred about 788 KB of resource bodies before interaction, plus the HTML. The opening lasts 1.7 seconds.
+The Sun scene is 278,216 bytes on desktop and 165,642 bytes on phones. The optional Water scene is 370,152 bytes on desktop and 181,130 bytes on phones. The script is 8,041 bytes. A 1440 × 900 Chrome run transferred about 771 KB of resource bodies before interaction, plus the HTML. The opening lasts 1.7 seconds.
 
 ### Remaining decisions
 
@@ -56,6 +64,22 @@ The Sun scene is 278,216 bytes on desktop and 165,642 bytes on phones. The optio
 ## Artwork record
 
 Generated with the built-in ImageGen tool. Encoded for static delivery as WebP. All paths are relative to E:\Codex\Portfolio-.
+
+### assets/flame.webp, assets/wave.webp, assets/butterfly.webp, assets/thunder.webp, assets/wind.webp
+
+One original illustration sheet was cut into the five skill images. The prompt was
+
+Generate an ultrawide 2.5:1 asset sheet of FIVE adjacent, EQUAL WIDTH borderless anime illustrations. These will be cut into 5 separate vertical images. Fill the entire canvas, each illustration is precisely 20% of total width and 100% height. Straight vertical cuts at 20%, 40%, 60% and 80%. NO borders, no dividers, NO words, no lettering or calligraphy, no numbers, no characters or people, no watermark, no frame. Each different scene is a premium, dramatic, very detailed Japanese Demon Slayer style anime illustration with energetic ink contours, intricate etched ukiyo-e lines, rich saturated color and deep black shadows, glowing anime cel highlights. Very dark near-black background within each panel. Keep each focal point in center at 46% height. No scene crossing from one strip into another. From left to right:
+1. Only left 20 percent: An exquisite black nichirin katana sword with a scarlet orange fiery flame shaped tsuba guard in closeup, diagonally from upper left black wrapped hilt to bottom right blade, curling flames tossing off red sparks on black. Bright orange RED.
+2. Second 20 percent: brilliant cerulean and turquoise BLUE cresting Water Breathing waves curling in a circle, white foam claws, tiny pale moon, navy black sky.
+3. Middle 20 percent: one very luminous glowing VIOLET butterfly with intricate black and lavender wing tips open wide, hanging purple wisteria, sparkling purple dust in dark night.
+4. Fourth 20 percent: A black Japanese pagoda silhouetted amidst luminous streaks of jagged GOLD LIGHTNING and storm clouds in a midnight amber sky, gold sparks.
+5. Far right 20 percent: beautiful forest GREEN and emerald whirl of sharp wind scythes and flying bamboo leaves on black background in a bamboo grove at night. Strong jade green highlights.
+Vibrant contrasting colors, exquisite ink lineart, clean composition, full bleed. Five distinct beautiful artworks side by side. All five equally wide.
+
+### assets/boulder.webp
+
+Wide 2.3:1 landscape anime background still. Inspired by the split boulder at Sagiri Mountain in Demon Slayer. Art only, no letters, text, writing, watermark, interface, no people or animals. Quiet majesty. A huge round weathered gray boulder split cleanly into two perfectly matching halves by a single razor-straight nearly vertical sword cut with an extremely narrow brilliant golden sliver of dawn light shining through. The split rock is encircled by a traditional shimenawa straw rope with white zigzag paper streamers. Moss and scattered scarlet maple leaves. It sits on the RIGHT third of the frame, CENTER of boulder precisely at x=74%, y=49%, entire boulder about 35 percent of image width. Deep Japanese cedar forest with spectacular rich deep teal blue mist, warm shafts of early amber sunlight cast down behind the rock and illuminating orange red autumn maple leaves at the top right and red leaves in the foreground. Almost black dark tree trunks on the left half, dark shadowy vignette, make the left 45% rest in very deep near-black midnight blue shadow with very little detail for future copy. A few embers of red leaves. Right side has vivid teal and vermilion color. Style of exquisite Japanese hand-drawn 2D anime background painting, dramatic high-end key visual for a Japanese animated film, crisp inked cel shading and atmospheric layers of glowing mist and high detail. Wide cinematic composition, low view from ground. No humans or characters, no mounted swords. Do not include any writing.
 
 ### assets/sun.webp
 
