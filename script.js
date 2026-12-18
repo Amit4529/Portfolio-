@@ -1,4 +1,3 @@
-const chapters = document.querySelector('.chapters');
 const resume = document.querySelector('.resume');
 const copyEmail = document.querySelector('.copy');
 const statusMessage = document.querySelector('.status');
@@ -7,21 +6,55 @@ document.body.classList.add('js');
 
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const opening = document.querySelector('.opening');
-if (document.documentElement.classList.contains('opening-active')) {
+const cue = document.querySelector('.cue');
+const root = document.documentElement;
+const replay = document.querySelector('.replay');
+cue.volume = 0.64;
+
+function playOpening() {
+  if (!motion.matches || document.hidden) {
+    root.classList.remove('opening-active');
+    return;
+  }
+  root.classList.add('opening-active');
+  const timer = opening.getAnimations?.().find(a => a.animationName === 'finish');
   const listeners = new AbortController();
+  const options = { passive: true, signal: listeners.signal };
+
   function finishOpening() {
     listeners.abort();
-    document.documentElement.classList.remove('opening-active');
+    root.classList.remove('opening-active');
+    cue.pause();
+    if (cue.currentTime) cue.currentTime = 0;
   }
-
   for (const type of ['pointerdown', 'keydown', 'scroll', 'pagehide']) {
-    window.addEventListener(type, finishOpening, { passive: true, signal: listeners.signal });
+    window.addEventListener(type, finishOpening, options);
   }
-  motion.addEventListener('change', finishOpening, { signal: listeners.signal });
+  document.addEventListener('visibilitychange', finishOpening, options);
+  motion.addEventListener('change', finishOpening, options);
   opening.addEventListener('animationend', event => {
     if (event.animationName === 'finish') finishOpening();
-  }, { signal: listeners.signal });
+  }, options);
 
+  // Never queue music for a later, unrelated tap. Replay starts both tracks anew.
+  if (timer?.playState === 'finished') return finishOpening();
+  cue.addEventListener('playing', () => {
+    const elapsed = (timer?.currentTime || 0) / 1000;
+    if (elapsed > .45) cue.pause();
+    else if (elapsed > .09) cue.currentTime = elapsed;
+  }, { once: true, signal: listeners.signal });
+  cue.play().catch(error => {
+    if (error.name === 'NotAllowedError') {
+      replay.querySelector('span').textContent = 'Replay with sound';
+      replay.classList.add('sound');
+    }
+  });
+}
+
+if (root.classList.contains('opening-active')) playOpening();
+replay.addEventListener('click', playOpening);
+
+if (motion.matches) {
   // Scatter embers above and below the cut, following its left-to-right timing.
   const sparks = opening.querySelector('.sparks');
   const count = window.innerWidth < 680 ? 16 : 30;
@@ -40,23 +73,6 @@ if (document.documentElement.classList.contains('opening-active')) {
   }
 }
 
-const motes = document.querySelector('.motes');
-function scatterLight() {
-  motes.replaceChildren();
-  if (!motion.matches) return;
-  for (let i = 0; i < 18; i++) {
-    const mote = document.createElement('i');
-    const edge = 4 + Math.random() * 29;
-    mote.style.left = (i % 2 ? edge : 100 - edge) + '%';
-    mote.style.top = (60 + Math.random() * 40) + '%';
-    mote.style.setProperty('--start', Math.random() * 1.35 + 's');
-    mote.style.setProperty('--time', 2 + Math.random() * 1.5 + 's');
-    mote.style.setProperty('--dx', Math.random() * 100 - 50 + 'px');
-    motes.append(mote);
-  }
-}
-scatterLight();
-
 // Decode the selected illustration off-screen. Keep the current one on failure.
 const modes = document.querySelectorAll('[data-mode]');
 const label = document.querySelector('.modes span');
@@ -66,6 +82,7 @@ async function setStyle(button) {
   const mode = requested = button.dataset.mode;
   if (!scenes[mode]) {
     const picture = scenes.sun.cloneNode(true);
+    picture.querySelector('.atmosphere')?.remove();
     picture.hidden = true;
     picture.querySelector('source').srcset = 'assets/' + mode + '-mobile.webp';
     picture.querySelector('img').src = 'assets/' + mode + '.webp';
@@ -85,7 +102,6 @@ async function setStyle(button) {
   }
   document.documentElement.dataset.style = mode;
   label.textContent = button.title;
-  scatterLight();
 }
 for (const button of modes) button.addEventListener('click', () => setStyle(button));
 
@@ -101,6 +117,7 @@ if (reader.showModal) {
     current = (index + projects.length) % projects.length;
     const project = projects[current];
     const cover = project.querySelector('.poster').cloneNode(true);
+    cover.querySelector('.atmosphere')?.remove();
     cover.querySelector('h3').id = 'reader-title';
     cover.querySelector('img').loading = 'eager';
     pages.replaceChildren(cover, notes[current], project.querySelector('.sources').cloneNode(true));
@@ -165,16 +182,6 @@ if (motion.matches && 'IntersectionObserver' in window) {
     arrivals.observe(element);
   }
 }
-
-document.querySelector('.menu').addEventListener('click', () => {
-  resume.open = false;
-  chapters.showModal();
-});
-
-chapters.querySelector('.close').addEventListener('click', () => chapters.close());
-chapters.addEventListener('click', event => {
-  if (event.target.closest('a')) chapters.close();
-});
 
 const header = document.querySelector('header');
 let currentSection;

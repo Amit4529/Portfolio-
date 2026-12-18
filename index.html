@@ -19,8 +19,10 @@
     }
   </script>
   <script src="script.js" defer></script>
+  <script src="scenery.js" defer></script>
 </head>
 <body>
+  <audio class="cue" src="assets/first-light.mp3" preload="none"></audio>
   <div class="opening" aria-hidden="true">
     <div class="seal">
       <svg class="crest" viewBox="0 0 320 320">
@@ -132,6 +134,7 @@
       <a href="#projects">Work</a>
       <a href="#story">About</a>
       <a href="#contact">Contact</a>
+      <a href="#open-source">Open Source</a>
       <details class="resume">
         <summary>Résumé <svg aria-hidden="true"><use href="#chevron"/></svg></summary>
         <div class="choices">
@@ -139,7 +142,6 @@
           <a href="assets/Amit-Raj-ML.pdf" target="_blank" rel="noopener">Machine learning <small>PDF ↗</small></a>
         </div>
       </details>
-      <button class="menu" aria-haspopup="dialog">Menu <span aria-hidden="true"></span></button>
     </nav>
   </header>
   <main>
@@ -149,7 +151,6 @@
         <img src="assets/sun.webp" fetchpriority="high" alt="">
       </picture>
       <div class="texture" aria-hidden="true"></div>
-      <div class="motes" aria-hidden="true"></div>
       <div class="cover">
         <p class="role">Backend &amp; ML Engineer</p>
         <h1 id="title"><b>Amit</b> <span>Raj</span></h1>
@@ -161,8 +162,24 @@
           <button data-mode="sun" aria-label="Sun Breathing" aria-pressed="true" title="Sun Breathing"><svg><use href="#flame-icon"/></svg></button>
           <button data-mode="water" aria-label="Water Breathing" aria-pressed="false" title="Water Breathing"><svg><use href="#wave-icon"/></svg></button>
           <span aria-live="polite">Sun Breathing</span>
+          <button class="ambient" aria-label="Pause ambient motion" title="Pause ambient motion">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path class="pause-icon" d="M8 6v12m8-12v12" stroke-width="3"/>
+              <path class="play-icon" d="M7 5v14l12-7Z" fill="currentColor"/>
+            </svg>
+          </button>
         </div>
         <div class="social">
+          <button class="replay" aria-label="Replay intro with sound" title="Replay intro with sound">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3.5 9a9 9 0 1 1 0 6M3 4v5h5"/>
+              <path d="M10 8.5v7l6-3.5Z" fill="currentColor" stroke-width="1.2"/>
+            </svg>
+            <svg class="sound-icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 9h4l5-4v14l-5-4H3Zm13 0a4.4 4.4 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>
+            </svg>
+            <span>Replay intro</span>
+          </button>
           <a aria-label="GitHub" href="https://github.com/Amit4529"><svg><use href="#github"/></svg></a>
           <a aria-label="LinkedIn" href="https://linkedin.com/in/Amit0310"><svg><use href="#linkedin"/></svg></a>
           <a aria-label="Email Amit" href="mailto:itsamit310@gmail.com"><svg viewBox="0 0 24 24"><rect x="1.5" y="4" width="21" height="16" rx="2"/><path d="m2 5 10 8L22 5"/></svg></a>
@@ -364,6 +381,10 @@
           <p>That’s why I spend as much time on what happens when a model is wrong as on getting it right. For RevoX, that meant teaching an agent to stop midway through a payment recovery and ask for help.</p>
           <p>I’m studying computer science at GLA University in Mathura. My favorite part of a project is taking it from a Python notebook to an API someone can actually use.</p>
           <p class="education">B.Tech CSE &nbsp; · &nbsp; 2024–2028 &nbsp; · &nbsp; 8.2 CGPA</p>
+          <div class="bio-links">
+            <a href="#skills">Tech stack <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#achievements">Achievements <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
         </div>
       </div>
     </section>
@@ -477,18 +498,6 @@
       </div>
     </section>
   </main>
-  <dialog class="chapters" aria-label="Site menu">
-    <button class="close">Close <span aria-hidden="true">×</span></button>
-    <nav aria-label="All sections">
-      <a href="#home">Home</a>
-      <a href="#projects">Selected work</a>
-      <a href="#open-source">Open source</a>
-      <a href="#story">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#achievements">Achievements</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </dialog>
   <dialog class="reader" aria-labelledby="reader-title">
     <button class="dismiss" aria-label="Close project notes" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
     <div class="pages" aria-live="polite"></div>
