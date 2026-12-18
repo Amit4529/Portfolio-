@@ -10,9 +10,46 @@
   <link rel="preload" as="font" href="assets/marker.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/onest.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // Decide before first paint so the opening never flashes over a deep link.
+    if ((!location.hash || location.hash === '#home') &&
+        matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      document.documentElement.classList.add('opening-active');
+    }
+  </script>
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="opening" aria-hidden="true">
+    <div class="seal">
+      <svg class="fire" viewBox="0 0 320 320">
+        <defs>
+          <linearGradient id="ember" x1="0" y1="0" x2="1" y2="0">
+            <stop stop-color="#92251b"/>
+            <stop offset=".5" stop-color="#ff4220"/>
+            <stop offset="1" stop-color="#ff9523"/>
+          </linearGradient>
+          <g id="flame">
+            <path fill="url(#ember)" d="M36 172C28 89 83 38 151 35Q130 29 118 36C159 9 212 41 236 52Q225 36 207 29C264 38 257 73 297 93Q282 91 273 85Q289 104 289 145Q278 116 257 109C278 135 264 152 280 177Q267 172 261 156C264 112 230 61 170 53Q182 58 185 63C132 47 66 71 51 129Q54 106 68 86Q39 116 36 172Z"/>
+            <path fill="#ffb237" d="M49 119C83 22 197 31 231 65Q238 58 206 45C243 51 245 76 274 84Q263 85 254 79Q278 101 281 111Q266 90 240 85Q263 103 266 135C242 70 201 57 148 47Q160 46 165 46Q89 40 49 119Z"/>
+            <path fill="#fff1ae" d="M77 76Q145 14 226 69Q204 57 194 58Q139 33 77 76M244 76L256 83L242 80Z"/>
+            <path fill="#ff5728" d="M39 106Q47 72 93 45Q68 60 39 106M222 21Q261 30 272 60Q252 33 222 21M281 65Q288 77 308 80Q293 82 281 65M82 45L104 31L96 40Z"/>
+          </g>
+          <mask id="sweep">
+            <circle cx="160" cy="160" r="121" pathLength="1" stroke="white" stroke-width="90" fill="none" transform="rotate(155 160 160)"/>
+          </mask>
+        </defs>
+        <g mask="url(#sweep)">
+          <use href="#flame"/>
+          <use href="#flame" transform="rotate(180 160 160)"/>
+        </g>
+      </svg>
+      <span>Amit <b>Raj</b></span>
+    </div>
+    <div class="blade"></div>
+    <div class="sparks"></div>
+  </div>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>

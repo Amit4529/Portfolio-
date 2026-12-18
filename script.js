@@ -4,6 +4,60 @@ const copyEmail = document.querySelector('.copy');
 const statusMessage = document.querySelector('.status');
 
 document.body.classList.add('js');
+
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+const opening = document.querySelector('.opening');
+if (document.documentElement.classList.contains('opening-active')) {
+  const listeners = new AbortController();
+  function finishOpening() {
+    listeners.abort();
+    document.documentElement.classList.remove('opening-active');
+  }
+
+  for (const type of ['pointerdown', 'keydown', 'scroll', 'pagehide']) {
+    window.addEventListener(type, finishOpening, { passive: true, signal: listeners.signal });
+  }
+  motion.addEventListener('change', finishOpening, { signal: listeners.signal });
+  opening.addEventListener('animationend', event => {
+    if (event.animationName === 'finish') finishOpening();
+  }, { signal: listeners.signal });
+
+  // Scatter embers above and below the cut, following its left-to-right timing.
+  const sparks = opening.querySelector('.sparks');
+  const count = window.innerWidth < 680 ? 16 : 30;
+  for (let i = 0; i < count; i++) {
+    const spark = document.createElement('i');
+    const x = 10 + Math.random() * 80;
+    const dx = 12 + Math.random() * 110;
+    const dy = (i % 2 ? 1 : -1) * (15 + Math.random() * 100);
+    spark.style.left = x + '%';
+    spark.style.top = (70 - x * .4) + '%';
+    spark.style.setProperty('--angle', Math.atan2(dy, dx) + 'rad');
+    spark.style.setProperty('--dx', dx + 'px');
+    spark.style.setProperty('--dy', dy + 'px');
+    spark.style.setProperty('--delay', (850 + x * 1.5) + 'ms');
+    sparks.append(spark);
+  }
+}
+
+if (motion.matches) {
+  const arrivals = new IntersectionObserver(entries => {
+    let index = 0;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const element = entry.target;
+      arrivals.unobserve(element);
+      if (element.matches('article, dl > div')) {
+        element.style.setProperty('--stagger', Math.min(index++, 3) * 85 + 'ms');
+      }
+      element.classList.add('arrived');
+    }
+  });
+  for (const element of document.querySelectorAll('.chapter .eyebrow, .chapter h2, article, dl > div, .stat')) {
+    arrivals.observe(element);
+  }
+}
+
 for (const button of document.querySelectorAll('[data-chapters]')) {
   button.addEventListener('click', () => {
     resume.open = false;

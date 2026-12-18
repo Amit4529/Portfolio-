@@ -8,7 +8,7 @@ Use one static document at the repository root. The first render contains all si
 - styles.css owns typography, spacing, responsive art direction, paper and ink treatments, focus indicators and motion preferences. Maintain a readable layout at 320 CSS pixels and above.
 - script.js owns small interactions. Use native controls, retain keyboard access, support browser history and restore focus when dismissing menus. All résumé and project links should remain usable with scripting disabled.
 - assets/ contains locally hosted WebP illustrations, fonts and licenses, the site emblem and two résumé PDFs. No network font or image dependencies. The plan and source sit together in the checkout.
-- Use one original composition of static Demon Slayer artwork at sunset. Pair ivory and vermilion brush lettering with the illustration's highlights and a near-black backdrop. Keep the character still. Use a single quick sword-stroke accent on entry, restrained control feedback and reduced-motion support. No compulsory intro, background audio or scroll interception.
+- Use one original composition of static Demon Slayer artwork at sunset. Pair ivory and vermilion brush lettering with the illustration's highlights and a near-black backdrop. Keep the character still. Draw a flame crest around the name, split the screen on a sword stroke and use restrained chapter reveals with reduced-motion support. No compulsory intro, background audio or scroll interception.
 - Keep critical loading small. Aim for less than 500 KB for the hero image, below 10 KB for uncompressed JavaScript and below 1 MB for the initial page excluding PDFs. Prioritize the hero, defer later images, reserve their dimensions and load PDFs on request.
 
 ## Content decisions
@@ -25,13 +25,20 @@ Lead with the payment agent's eight checks. Give RevoX, AskNeura and OncoScan a 
 - [x] Check desktop and mobile rendering, anchors, links, dialogs, reduced motion and asset budgets.
 - [x] Record the verified result and any remaining assumptions here.
 
+## Motion pass
+
+- [x] Draw an inline flame ring around Amit Raj, sweep a diagonal blade of light through the crest, scatter sparks and part the two dark panels. The home text appears as the panels open.
+- [x] Skip the opening on pointer, keyboard or scroll input and for direct chapter links. Avoid replay on browser history traversal.
+- [x] Reveal headings as they enter the viewport and stagger the project cards and lists once. Animate the current navigation underline and project detail controls.
+- [x] Inspect nine opening frames on desktop and phone. Test skipping, direct project entry, natural completion, navigation, reduced motion and the JavaScript-free fallback in Chrome. No additional runtime packages or external requests.
+
 ## Local handoff
 
 Open index.html directly in a browser. For HTTP testing, serve this directory using a static server such as "npx serve ." from the repository root. Editing the HTML is sufficient to update a project. Keep the PDF filenames stable when replacing either résumé.
 
 Chrome checks covered 11 viewport sizes from 320 to 1920 pixels wide, including 390 × 844 and 1440 × 900. No horizontal overflow was detected. Verified all section destinations, Escape and focus return for the chapter dialog, the mobile menu, project disclosures, email copying, both PDF responses, reduced motion and basic access without JavaScript. Verified the three source repositories and two demo landing pages returned HTTP 200. Remote demo inference and third-party account sign-ins were outside the local tests.
 
-The desktop hero is 281,728 bytes and mobile hero is 143,090 bytes. The script is 2,612 bytes. The intro uses a 450 ms brush stroke and a 580 ms glint with a 120 ms offset, so both finish by 700 ms. The character is a still image. Both effects honor reduced motion. Combined site assets stay below 1 MB for either viewport excluding résumé downloads.
+The desktop hero is 281,728 bytes and mobile hero is 143,090 bytes. The script is 4,707 bytes. The opening runs for 1.7 seconds. The character is a still image. All animation honors reduced motion. Combined site assets stay below 1 MB for either viewport excluding résumé downloads.
 
 ### Remaining decisions
 
