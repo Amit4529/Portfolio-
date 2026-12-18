@@ -4,28 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Amit Raj — Backend &amp; ML Engineer</title>
-  <meta name="description" content="Amit Raj builds backend and machine learning systems. Explore DrishtiSetu, RevoX, AskNeura and more, plus open source fixes for ListenBrainz and DevTrack.">
+  <meta name="description" content="Amit Raj builds backend and machine learning systems. Explore RevoX, AskNeura, OncoScan, DrishtiSetu and GrieVeda, plus open source fixes for ListenBrainz and DevTrack.">
   <meta name="theme-color" content="#0d0d12">
   <link rel="icon" href="assets/hanafuda.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="assets/marker.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/onest.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <script>
-    // Decide before first paint so the opening never flashes over a deep link.
-    if ((!location.hash || location.hash === '#home') &&
-        matchMedia('(prefers-reduced-motion: no-preference)').matches &&
-        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
-      document.documentElement.classList.add('opening-active');
-    }
-  </script>
   <script src="script.js" defer></script>
   <script src="scenery.js" defer></script>
 </head>
 <body>
   <audio class="cue" src="assets/first-light.mp3" preload="none"></audio>
-  <div class="opening" aria-hidden="true">
+  <dialog class="opening" aria-label="Amit Raj’s portfolio">
     <div class="seal">
-      <svg class="crest" viewBox="0 0 320 320">
+      <svg class="crest" aria-hidden="true" viewBox="0 0 320 320">
         <defs>
           <linearGradient id="ember" x1="0" y1="0" x2="1" y2="0">
             <stop stop-color="#92251b"/>
@@ -69,9 +61,29 @@
       </svg>
       <span>Amit <b>Raj</b></span>
     </div>
+    <form class="entry" method="dialog">
+      <button class="explore" autofocus>Enter portfolio <svg viewBox="0 0 36 20" aria-hidden="true"><path d="M1 10h33m-9-8 9 8-9 8" stroke-width="2.4"/></svg></button>
+      <label class="sound">
+        <input type="checkbox" checked aria-label="Intro sound">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+          <path class="waves" d="M16 9a4.4 4.4 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>
+          <path class="mute" d="m16 10 5 5m0-5-5 5"/>
+        </svg>
+        <span aria-hidden="true">Sound <span class="waves">on</span><span class="mute">off</span></span>
+      </label>
+    </form>
     <div class="blade"></div>
     <div class="sparks"></div>
-  </div>
+  </dialog>
+  <script>
+    // Open before the first paint. The form also works if the main script fails.
+    if ((!location.hash || location.hash === '#home') &&
+        matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      document.querySelector('.opening').showModal?.();
+    }
+  </script>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -170,16 +182,6 @@
           </button>
         </div>
         <div class="social">
-          <button class="replay" aria-label="Replay intro with sound" title="Replay intro with sound">
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M3.5 9a9 9 0 1 1 0 6M3 4v5h5"/>
-              <path d="M10 8.5v7l6-3.5Z" fill="currentColor" stroke-width="1.2"/>
-            </svg>
-            <svg class="sound-icon" aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M3 9h4l5-4v14l-5-4H3Zm13 0a4.4 4.4 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>
-            </svg>
-            <span>Replay intro</span>
-          </button>
           <a aria-label="GitHub" href="https://github.com/Amit4529"><svg><use href="#github"/></svg></a>
           <a aria-label="LinkedIn" href="https://linkedin.com/in/Amit0310"><svg><use href="#linkedin"/></svg></a>
           <a aria-label="Email Amit" href="mailto:itsamit310@gmail.com"><svg viewBox="0 0 24 24"><rect x="1.5" y="4" width="21" height="16" rx="2"/><path d="m2 5 10 8L22 5"/></svg></a>
@@ -199,26 +201,26 @@
           </div>
         </div>
         <div class="gallery">
-          <article class="project" id="drishtisetu" aria-labelledby="drishtisetu-title">
+          <article class="project" id="revox" aria-labelledby="revox-title">
             <div class="poster">
-              <img src="assets/drishtisetu.webp" alt="" loading="lazy">
+              <img src="assets/revox.webp" alt="" loading="lazy">
               <span class="issue" aria-hidden="true">01</span>
-              <h3 id="drishtisetu-title">Drishti<em>Setu</em></h3>
+              <h3 id="revox-title">Revo<em>X</em></h3>
             </div>
             <div class="synopsis">
-              <p class="category">Retinal imaging</p>
-              <p>Our offline screening prototype flags blurry retinal photos for a retake and sends uncertain cases to a doctor.</p>
+              <p class="category">Payment recovery</p>
+              <p>I gave a payment agent eight checks to pass before it can act. If the records disagree, a person takes over.</p>
             </div>
             <div class="project-actions">
               <details>
-                <summary aria-label="Project notes for DrishtiSetu">Project notes <svg aria-hidden="true"><use href="#across"/></svg></summary>
+                <summary aria-label="Project notes for RevoX">Project notes <svg aria-hidden="true"><use href="#across"/></svg></summary>
                 <div class="notes">
-                  <p>The MATLAB pipeline checks image quality before two models grade the same retinal photo. If their predictions disagree, the case goes to the review queue.</p>
-                  <p>The Next.js dashboard lets a reviewer compare the original scan with lesion overlays and a heatmap showing where the model focused. DrishtiSetu is a team prototype for screening support.</p>
+                  <p>Razorpay and Twilio webhooks feed a TypeScript backend with 17 REST routes. Eight policy checks and five stages of reconciliation govern each action.</p>
+                  <p>I added Hindi and English settlement calls and wrote 39 automated tests to check when the agent acts and when it steps back.</p>
                 </div>
               </details>
               <div class="sources">
-                <a href="https://github.com/Amit4529/Drishti-Setu" aria-label="DrishtiSetu source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+                <a href="https://github.com/Amit4529/RevoX" aria-label="RevoX source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
               </div>
             </div>
           </article>
@@ -246,33 +248,10 @@
               </div>
             </div>
           </article>
-          <article class="project" id="revox" aria-labelledby="revox-title">
-            <div class="poster">
-              <img src="assets/revox.webp" alt="" loading="lazy">
-              <span class="issue" aria-hidden="true">03</span>
-              <h3 id="revox-title">Revo<em>X</em></h3>
-            </div>
-            <div class="synopsis">
-              <p class="category">Payment recovery</p>
-              <p>I gave a payment agent eight checks to pass before it can act. If the records disagree, a person takes over.</p>
-            </div>
-            <div class="project-actions">
-              <details>
-                <summary aria-label="Project notes for RevoX">Project notes <svg aria-hidden="true"><use href="#across"/></svg></summary>
-                <div class="notes">
-                  <p>Razorpay and Twilio webhooks feed a TypeScript backend with 17 REST routes. Eight policy checks and five stages of reconciliation govern each action.</p>
-                  <p>I added Hindi and English settlement calls and wrote 39 automated tests to check when the agent acts and when it steps back.</p>
-                </div>
-              </details>
-              <div class="sources">
-                <a href="https://github.com/Amit4529/RevoX" aria-label="RevoX source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
-              </div>
-            </div>
-          </article>
           <article class="project" id="oncoscan" aria-labelledby="oncoscan-title">
             <div class="poster">
               <img src="assets/oncoscan.webp" alt="" loading="lazy">
-              <span class="issue" aria-hidden="true">04</span>
+              <span class="issue" aria-hidden="true">03</span>
               <h3 id="oncoscan-title">Onco<em>Scan</em></h3>
             </div>
             <div class="synopsis">
@@ -290,6 +269,29 @@
               <div class="sources">
                 <a href="https://github.com/Amit4529/OncoScan---Skin-Cancer-Detection" aria-label="OncoScan source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
                 <a href="https://oncoscan-skin-cancer-detection.vercel.app/" aria-label="OncoScan live demo"><svg aria-hidden="true"><use href="#play"/></svg> Demo</a>
+              </div>
+            </div>
+          </article>
+          <article class="project" id="drishtisetu" aria-labelledby="drishtisetu-title">
+            <div class="poster">
+              <img src="assets/drishtisetu.webp" alt="" loading="lazy">
+              <span class="issue" aria-hidden="true">04</span>
+              <h3 id="drishtisetu-title">Drishti<em>Setu</em></h3>
+            </div>
+            <div class="synopsis">
+              <p class="category">Retinal imaging</p>
+              <p>Our offline screening prototype flags blurry retinal photos for a retake and sends uncertain cases to a doctor.</p>
+            </div>
+            <div class="project-actions">
+              <details>
+                <summary aria-label="Project notes for DrishtiSetu">Project notes <svg aria-hidden="true"><use href="#across"/></svg></summary>
+                <div class="notes">
+                  <p>The MATLAB pipeline checks image quality before two models grade the same retinal photo. If their predictions disagree, the case goes to the review queue.</p>
+                  <p>The Next.js dashboard lets a reviewer compare the original scan with lesion overlays and a heatmap showing where the model focused. DrishtiSetu is a team prototype for screening support.</p>
+                </div>
+              </details>
+              <div class="sources">
+                <a href="https://github.com/Amit4529/Drishti-Setu" aria-label="DrishtiSetu source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
               </div>
             </div>
           </article>
@@ -313,30 +315,6 @@
               </details>
               <div class="sources">
                 <a href="https://github.com/Amit4529/GrieVeda" aria-label="GrieVeda source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
-              </div>
-            </div>
-          </article>
-          <article class="project" id="multilingo" aria-labelledby="multilingo-title">
-            <div class="poster">
-              <img src="assets/multilingo.webp" alt="" loading="lazy">
-              <span class="issue" aria-hidden="true">06</span>
-              <h3 id="multilingo-title">Multi<em>Lingo</em></h3>
-            </div>
-            <div class="synopsis">
-              <p class="category">Translation</p>
-              <p>Speak a phrase, read it in another language or hear it back. MultiLingo supports more than 20 languages.</p>
-            </div>
-            <div class="project-actions">
-              <details>
-                <summary aria-label="Project notes for MultiLingo">Project notes <svg aria-hidden="true"><use href="#across"/></svg></summary>
-                <div class="notes">
-                  <p>MultiLingo takes typed or spoken input and can detect the source language. People can switch between reading the translation and listening to it.</p>
-                  <p>A separate emoji mode turns a short text message into a sequence of pictograms.</p>
-                </div>
-              </details>
-              <div class="sources">
-                <a href="https://github.com/Amit4529/MultiLingo" aria-label="MultiLingo source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
-                <a href="https://multilingoo.netlify.app/" aria-label="MultiLingo live demo"><svg aria-hidden="true"><use href="#play"/></svg> Demo</a>
               </div>
             </div>
           </article>

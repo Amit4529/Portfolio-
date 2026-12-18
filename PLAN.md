@@ -6,10 +6,10 @@ Use one static document at the repository root. The first render contains all se
 
 - index.html owns the content, source links, accessible headings and metadata. Home, Projects, Open source, Story, Skills, Achievements and Contact use permanent fragment links. The header provides direct links to Work, About, Contact and Open Source, followed by the résumé selector. About links to Skills and Achievements.
 - styles.css owns typography, spacing, responsive art direction, brush lettering and illustrations, focus indicators and motion preferences. Maintain a readable layout at 320 CSS pixels and above.
-- script.js handles the opening cue, scene choice and the project reader. scenery.js adds light and particles over the artwork. Use native controls, retain keyboard access and restore focus on dismissal. All résumé and project links should remain usable with scripting disabled.
+- script.js handles the entrance, opening cue, scene choice, section links and project reader. scenery.js adds light and particles over the artwork. Use native controls, retain keyboard access and restore focus on dismissal. All résumé and project links should remain usable with scripting disabled.
 - assets/ contains locally hosted WebP illustrations, fonts and licenses, the site emblem, a short original MP3 and two résumé PDFs. No network font or image dependencies. The plan and source sit together in the checkout.
-- Set the name on the left and the illustration to the right. On narrow phones the name sits below the main subject. A hanafuda emblem links home. The two breathing styles use separate still illustrations and individual phone compositions. Use Permanent Marker for all headings and the opening seal, with Onest for reading. The Sun palette pairs cream and vermilion. Water uses the same cream with a blue accent. The résumé dropdown uses the earlier sunset portrait. The opening is skippable. Its music stops with the opening. Scrolling remains native.
-- Keep critical loading small. Aim for less than 500 KB for the hero image, below 10 KB for the main interaction script and below 1 MB for the initial page excluding PDFs. Prioritize the hero, defer later images, reserve their dimensions and load PDFs on request.
+- Set the name on the left and the illustration to the right. On narrow phones the name sits below the main subject. A hanafuda emblem links home. The two breathing styles use separate still illustrations and individual phone compositions. Use Permanent Marker for all headings and the opening seal, with Onest for reading. The Sun palette pairs cream and vermilion. Water uses the same cream with a blue accent. The résumé dropdown uses the earlier sunset portrait. The optional opening starts from a visitor gesture and the music stops with the reveal. Section links ease into position. Direct scrolling stays native.
+- Keep critical loading small. Keep the hero under 500 KB and measure the scripts and initial load after each change. Prioritize the hero, defer later images, reserve their dimensions and load PDFs on request.
 
 ## Content decisions
 
@@ -20,7 +20,7 @@ Open with the question of when an AI agent should call in a person. Explain the 
 - [x] Clone Amit4529/Portfolio- into E:\Codex\Portfolio- and check the empty main branch.
 - [x] Review both supplied résumés and embedded links, compare the three design references and record the architecture.
 - [x] Produce static key art, supporting illustrations and local type.
-- [x] Write the six chapters, project details, résumé selector and contact options.
+- [x] Write the seven chapters, project details, résumé selector and contact options.
 - [x] Implement adaptive layouts, keyboard controls and lightweight motion.
 - [x] Check desktop and mobile rendering, anchors, links, dialogs, reduced motion and asset budgets.
 - [x] Record the verified result and any remaining assumptions here.
@@ -50,8 +50,8 @@ Open with the question of when an AI agent should call in a person. Explain the 
 
 ## Selected work and open source
 
-- [x] Lead with [DrishtiSetu](https://github.com/Amit4529/Drishti-Setu), a team prototype. Include [GrieVeda](https://github.com/Amit4529/GrieVeda) and [MultiLingo](https://github.com/Amit4529/MultiLingo) alongside AskNeura, RevoX and OncoScan.
-- [x] Show six illustrated covers with summaries, project notes and direct links. Keep the original project fragments working. Use a native dialog with previous and next buttons, arrow keys, Escape and focus return. With scripting disabled, each card has an inline disclosure.
+- [x] Feature RevoX and AskNeura first, then OncoScan, [DrishtiSetu](https://github.com/Amit4529/Drishti-Setu) and [GrieVeda](https://github.com/Amit4529/GrieVeda). Credit DrishtiSetu as a team prototype.
+- [x] Show five illustrated covers with summaries, project notes and direct links. Keep a stable fragment for each visible project. Use a native dialog with previous and next buttons, arrow keys, Escape and focus return. With scripting disabled, each card has an inline disclosure.
 - [x] Add an Open source chapter under #open-source, linked from the gallery and header. Link directly to [ListenBrainz #4091](https://github.com/metabrainz/listenbrainz-server/pull/4091) and [DevTrack #4093](https://github.com/Priyanshu-byte-coder/devtrack/pull/4093). Confirm the author and merge dates against GitHub.
 - [x] Verify code and demo links, signed-out access to the public pull request search, reader controls, keyboard behavior, reduced motion and phone layouts.
 - [x] Keep the changes local.
@@ -64,16 +64,23 @@ The two entries and their count are a snapshot of public external merges by Amit
 - [x] Pause the effects outside the viewport, behind the project dialog and on hidden tabs. Provide a pause control beside the scene buttons. Honor reduced motion and allow the controls to work without sound.
 - [x] Replace the chapter menu with direct navigation at all sizes. Move Open Source beside Contact and give the final button to the two résumé PDFs.
 - [x] Add the original cue First Light in assets/first-light.mp3. The cue uses synthesized plucked strings, drums, breath and chime, mixed into a stereo MP3 of about 1.65 seconds. No audio library or external media service runs in the browser.
-- [x] Attempt playback only during the opening. A browser may block autoplay. Use Replay with sound in that case, or the sound icon on a narrow screen. Pointer, key, scroll, page hide and reduced motion all stop the cue. Deep links and history traversal skip the intro.
-- [x] Test the allowed and blocked autoplay paths, replay, skipping, header layout, direct links, focus, résumé choices, reduced motion, on-screen and offscreen animation and the project reader in headless Chrome.
+- [x] Stop the cue on pointer, key or scroll input, page hide and reduced motion. Deep links and history traversal skip the intro.
+
+## Visitor entrance, project order and scrolling
+
+- [x] Use the existing moonlit bridge and the fire and water crest at the entrance. A native dialog keeps keyboard focus on the entrance until the visitor chooses to enter or presses Escape. Reuse the existing sound and WebP files.
+- [x] Default intro sound to on. Start it only when Enter portfolio is activated. A visitor can switch the sound off before entering. Retire the replay control. Keep the 1.7-second reveal usable even if audio fails. A visitor who prefers reduced motion or has disabled JavaScript goes straight to the page.
+- [x] Place the projects in this order in the HTML, cover numbers and project reader. 01 RevoX, 02 AskNeura, 03 OncoScan, 04 DrishtiSetu, 05 GrieVeda. Keep MultiLingo’s WebP for possible later use. Use two wide covers above three on desktop, one wide cover above two pairs on tablets, and one column on phones.
+- [x] Ease section jumps according to distance, up to 980 ms. Keep the address bar, browser history and focus in sync. Cancel on fresh input. Leave wheel and touch response to the browser.
+- [x] Verify the entrance on short landscape, mobile, tablet and desktop screens. Test keyboard entry, touch, mute, Escape, no audio before entry, early cancellation, fragment navigation, Back, reduced motion and the five-project reader in Chrome.
 
 ## Local handoff
 
 Open index.html directly in a browser. For HTTP testing, serve this directory using a static server such as "npx serve ." from the repository root. Editing the HTML is sufficient to update a project. Keep the PDF filenames stable when replacing either résumé.
 
-Interaction checks in headless Chrome covered 18 emulated viewport sizes from 320 to 2560 pixels wide, including 390 × 844 and 1440 × 900. No horizontal overflow was detected. Tested opening completion and skipping, section navigation, the project reader, theme changes, Escape and focus return, reduced motion, both PDF responses and access without JavaScript. The email test intercepted the clipboard write to verify the address. The six GitHub repositories, three demo landing pages and two pull requests returned HTTP 200. No live inference, sign-ins or physical device testing in this pass.
+Interaction checks in headless Chrome covered 18 emulated viewport sizes from 320 to 2560 pixels wide, including 390 × 844 and 1440 × 900. No horizontal overflow was detected. Tested opening completion and skipping, section navigation, the project reader, theme changes, Escape and focus return, reduced motion, both PDF responses and access without JavaScript. The email test intercepted the clipboard write to verify the address. The previous link check covered all five featured repositories, both featured demo pages and two pull requests. They returned HTTP 200 at the time. No live inference, sign-ins or physical device testing in this pass.
 
-The Sun scene is 278,216 bytes on desktop and 165,642 bytes on phones. The optional Water scene is 370,152 bytes on desktop and 181,130 bytes on phones. The main script is 9,303 bytes. The separate scenery script is about 6 KB and the MP3 is 26,331 bytes. A 1440 × 900 Chrome run with autoplay blocked loaded about 947 KB of resource bodies, plus the HTML. The opening lasts 1.7 seconds.
+The Sun scene is 278,216 bytes on desktop and 165,642 bytes on phones. The optional Water scene is 370,152 bytes on desktop and 181,130 bytes on phones. The main script is about 11.7 KB and scenery.js is about 6.4 KB. The MP3 is 26,331 bytes. A 1440 × 900 Chrome run requested about 1.04 MB of resource bodies including the HTML. The optional Water illustration loads on demand.
 
 ### Remaining decisions
 

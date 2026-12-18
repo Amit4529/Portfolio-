@@ -8,26 +8,25 @@ const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const opening = document.querySelector('.opening');
 const cue = document.querySelector('.cue');
 const root = document.documentElement;
-const replay = document.querySelector('.replay');
-cue.volume = 0.64;
 
-function playOpening() {
-  if (!motion.matches || document.hidden) {
-    root.classList.remove('opening-active');
-    return;
-  }
+function playOpening(withSound) {
+  opening.close();
+  if (!motion.matches || document.hidden) return;
+  opening.inert = true;
   root.classList.add('opening-active');
   const timer = opening.getAnimations?.().find(a => a.animationName === 'finish');
   const listeners = new AbortController();
   const options = { passive: true, signal: listeners.signal };
 
+  const fallback = setTimeout(finishOpening, 1750);
   function finishOpening() {
+    clearTimeout(fallback);
     listeners.abort();
     root.classList.remove('opening-active');
     cue.pause();
     if (cue.currentTime) cue.currentTime = 0;
   }
-  for (const type of ['pointerdown', 'keydown', 'scroll', 'pagehide']) {
+  for (const type of ['pointerdown', 'keydown', 'scroll', 'pagehide', 'hashchange']) {
     window.addEventListener(type, finishOpening, options);
   }
   document.addEventListener('visibilitychange', finishOpening, options);
@@ -36,25 +35,41 @@ function playOpening() {
     if (event.animationName === 'finish') finishOpening();
   }, options);
 
-  // Never queue music for a later, unrelated tap. Replay starts both tracks anew.
-  if (timer?.playState === 'finished') return finishOpening();
+  // Start inside the click gesture and never let a slow audio load outlive the cut.
+  if (!withSound) return;
   cue.addEventListener('playing', () => {
     const elapsed = (timer?.currentTime || 0) / 1000;
     if (elapsed > .45) cue.pause();
     else if (elapsed > .09) cue.currentTime = elapsed;
   }, { once: true, signal: listeners.signal });
-  cue.play().catch(error => {
-    if (error.name === 'NotAllowedError') {
-      replay.querySelector('span').textContent = 'Replay with sound';
-      replay.classList.add('sound');
-    }
-  });
+  cue.play().catch(() => { /* The visual opening works without audio. */ });
 }
 
-if (root.classList.contains('opening-active')) playOpening();
-replay.addEventListener('click', playOpening);
+if (opening.open) {
+  cue.preload = 'auto';
+  cue.volume = 0.64;
+  opening.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    playOpening(opening.querySelector('input').checked);
+  });
+  const dismiss = () => opening.close();
+  window.addEventListener('hashchange', dismiss, { once: true });
+  window.addEventListener('pagehide', dismiss, { once: true });
+  motion.addEventListener('change', dismiss, { once: true });
 
-if (motion.matches) {
+  // A few petals drift from the wisteria, then settle while the visitor decides.
+  const petals = document.createElement('div');
+  petals.className = 'atmosphere';
+  petals.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 6; i++) {
+    const petal = document.createElement('i');
+    petal.className = 'petal';
+    petal.style.left = (3 + i * 2.7) + '%';
+    petal.style.animationDelay = (-Math.random() * 2.6) + 's';
+    petals.append(petal);
+  }
+  opening.prepend(petals);
+
   // Scatter embers above and below the cut, following its left-to-right timing.
   const sparks = opening.querySelector('.sparks');
   const count = window.innerWidth < 680 ? 16 : 30;
@@ -196,6 +211,48 @@ document.addEventListener('keydown', event => {
     resume.open = false;
     resume.querySelector('summary').focus();
   }
+});
+
+// Ease section links only. Wheel, touch and keyboard scrolling stay native.
+let scrollFrame;
+function cancelScroll() {
+  cancelAnimationFrame(scrollFrame);
+}
+for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'popstate', 'hashchange', 'pagehide']) {
+  window.addEventListener(type, cancelScroll, { passive: true });
+}
+motion.addEventListener('change', cancelScroll);
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || !motion.matches || event.defaultPrevented || event.button ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target) return;
+
+  event.preventDefault();
+  cancelScroll();
+  const from = window.scrollY;
+  const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+  const top = from + target.getBoundingClientRect().top - padding;
+  const distance = Math.max(0, Math.min(top, root.scrollHeight - innerHeight)) - from;
+  const duration = Math.min(980, 280 + 12 * Math.sqrt(Math.abs(distance)));
+  const start = performance.now();
+  if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+
+  function move(now) {
+    const t = Math.min(1, Math.max(0, (now - start) / duration));
+    // Quintic smoothstep starts and ends with zero speed and acceleration.
+    const progress = t * t * t * (10 + t * (6 * t - 15));
+    window.scrollTo({ top: from + distance * progress, behavior: 'instant' });
+    if (t < 1 && Math.abs(distance) > 1) {
+      scrollFrame = requestAnimationFrame(move);
+    } else {
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    }
+  }
+  scrollFrame = requestAnimationFrame(move);
 });
 
 const navLinks = document.querySelectorAll('nav a');

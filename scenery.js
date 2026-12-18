@@ -14,9 +14,10 @@
     root.classList.toggle('quiet', document.hidden || !!document.querySelector('dialog[open]'));
   }
   document.addEventListener('visibilitychange', updatePlayback);
-  new MutationObserver(updatePlayback).observe(document.querySelector('.reader'), {
-    attributes: true, attributeFilter: ['open']
-  });
+  const dialogs = new MutationObserver(updatePlayback);
+  for (const dialog of document.querySelectorAll('dialog')) {
+    dialogs.observe(dialog, { attributes: true, attributeFilter: ['open'] });
+  }
   updatePlayback();
   control.addEventListener('click', () => {
     const paused = root.classList.toggle('still');
