@@ -6,7 +6,7 @@ Use one static document at the repository root. The first render contains all se
 
 - index.html owns the content, source links, accessible headings and metadata. Home, Projects, Open source, Story, Skills, Achievements and Contact use permanent fragment links. The header provides direct links to Work, About, Contact and Open Source, followed by the résumé selector. About links to Skills and Achievements.
 - styles.css owns typography, spacing, responsive art direction, brush lettering and illustrations, focus indicators and motion preferences. Maintain a readable layout at 320 CSS pixels and above.
-- script.js handles the entrance, opening cue, scene choice, section links and project reader. scenery.js adds light and particles over the artwork. Use native controls, retain keyboard access and restore focus on dismissal. All résumé and project links should remain usable with scripting disabled.
+- script.js handles the entrance, opening cue, scene choice, section links, project gallery and reader. scenery.js adds light and particles over the artwork. Use native controls, retain keyboard access and restore focus on dismissal. All résumé and project links should remain usable with scripting disabled.
 - assets/ contains locally hosted WebP illustrations, fonts and licenses, the site emblem, a short original MP3 and two résumé PDFs. No network font or image dependencies. The plan and source sit together in the checkout.
 - Set the name on the left and the illustration to the right. On narrow phones the name sits below the main subject. A hanafuda emblem links home. The two breathing styles use separate still illustrations and individual phone compositions. Use Permanent Marker for all headings and the opening seal, with Onest for reading. The Sun palette pairs cream and vermilion. Water uses the same cream with a blue accent. The résumé dropdown uses the earlier sunset portrait. The optional opening starts from a visitor gesture and the music stops with the reveal. Section links ease into position. Direct scrolling stays native.
 - Keep critical loading small. Keep the hero under 500 KB and measure the scripts and initial load after each change. Prioritize the hero, defer later images, reserve their dimensions and load PDFs on request.
@@ -36,7 +36,7 @@ Open with the question of when an AI agent should call in a person. Explain the 
 
 - [x] Review the [breathing techniques](https://demonslayer-anime.com/mugentrainarc/character/?chara=01), [Swordsmith Village](https://demonslayer-anime.com/sva/character/), [Hashira Training](https://demonslayer-anime.com/hta/introduction/) and [Kasugai crows](https://demonslayer-anime.com/infinitycastle/character/) in the official anime guides.
 - [x] Replace the left-hand introduction and separate portrait with a centered poster. Load Sun first, then decode Water when requested. Preserve the current illustration until the new one is ready.
-- [x] Move projects directly below the cover. Let readers open one illustrated report at a time and expand its technical notes. Stack the covers on mobile. Direct links include #revox, #askneura and #oncoscan.
+- [x] Move projects directly below the cover. Let readers open one illustrated report at a time and expand its technical notes. Keep an inline grid as the fallback when scripts are disabled. Direct links include #revox, #askneura and #oncoscan.
 - [x] Give the About chapter a circular landscape and a paper background. Group skills in The forge, achievements in Training arc and contact under Send a crow. Keep clear navigation labels for people unfamiliar with the story.
 - [x] Check narrow and landscape phones, tablets and ultrawide screens. Capture both styles and the full page. Commit locally.
 
@@ -70,9 +70,23 @@ The two entries and their count are a snapshot of public external merges by Amit
 
 - [x] Use the existing moonlit bridge and the fire and water crest at the entrance. A native dialog keeps keyboard focus on the entrance until the visitor chooses to enter or presses Escape. Reuse the existing sound and WebP files.
 - [x] Default intro sound to on. Start it only when Enter portfolio is activated. A visitor can switch the sound off before entering. Retire the replay control. Keep the 1.7-second reveal usable even if audio fails. A visitor who prefers reduced motion or has disabled JavaScript goes straight to the page.
-- [x] Place the projects in this order in the HTML, cover numbers and project reader. 01 RevoX, 02 AskNeura, 03 OncoScan, 04 DrishtiSetu, 05 GrieVeda. Keep MultiLingo’s WebP for possible later use. Use two wide covers above three on desktop, one wide cover above two pairs on tablets, and one column on phones.
+- [x] Place the projects in this order in the HTML, cover numbers and project reader. 01 RevoX, 02 AskNeura, 03 OncoScan, 04 DrishtiSetu, 05 GrieVeda. Keep MultiLingo’s WebP for possible later use.
 - [x] Ease section jumps according to distance, up to 980 ms. Keep the address bar, browser history and focus in sync. Cancel on fresh input. Leave wheel and touch response to the browser.
 - [x] Verify the entrance on short landscape, mobile, tablet and desktop screens. Test keyboard entry, touch, mute, Escape, no audio before entry, early cancellation, fragment navigation, Back, reduced motion and the five-project reader in Chrome.
+
+## Scrollable Selected work
+
+- [x] Retain the artwork and order. Give every cover the same width. Show three at a time on desktop, two on tablets and one on phones. Keep notes, source and demo links visible.
+- [x] Support horizontal swipes, trackpads, mouse dragging and the previous and next buttons. Keep vertical page scrolling native. Arrow keys, Home and End move between projects when a project control has focus.
+- [x] Number the cards automatically. Display the visible range and a katana progress indicator that follows it. Match the Sun and Water colors. Respect reduced motion.
+- [x] Check the five cards, their links and the reader on desktop and phone layouts. Test a temporary sixth project in the browser, including its number, next button and wrap back to RevoX.
+
+### Adding a project
+
+1. Place a new cover in `assets/`. Copy one complete `<article class="project">` inside `.gallery` in `index.html`. Its position in the document sets its order.
+2. Give the article a unique ID. Update the heading ID and matching `aria-labelledby`, the name, image path, category, summary, notes and links. Update the accessible labels on the notes, repository and demo. Drop the demo link if unavailable.
+3. Keep the empty `.issue` span. CSS numbers the gallery. The reader, navigation and progress indicator use the same article list. No changes to the layout or scripts are needed.
+4. Reload the page, check the new fragment link and open the project notes.
 
 ## Local handoff
 
@@ -80,7 +94,7 @@ Open index.html directly in a browser. For HTTP testing, serve this directory us
 
 Interaction checks in headless Chrome covered 18 emulated viewport sizes from 320 to 2560 pixels wide, including 390 × 844 and 1440 × 900. No horizontal overflow was detected. Tested opening completion and skipping, section navigation, the project reader, theme changes, Escape and focus return, reduced motion, both PDF responses and access without JavaScript. The email test intercepted the clipboard write to verify the address. The previous link check covered all five featured repositories, both featured demo pages and two pull requests. They returned HTTP 200 at the time. No live inference, sign-ins or physical device testing in this pass.
 
-The Sun scene is 278,216 bytes on desktop and 165,642 bytes on phones. The optional Water scene is 370,152 bytes on desktop and 181,130 bytes on phones. The main script is about 11.7 KB and scenery.js is about 6.4 KB. The MP3 is 26,331 bytes. A 1440 × 900 Chrome run requested about 1.04 MB of resource bodies including the HTML. The optional Water illustration loads on demand.
+The Sun scene is 278,216 bytes on desktop and 165,642 bytes on phones. The optional Water scene is 370,152 bytes on desktop and 181,130 bytes on phones. The main script is about 16 KB and scenery.js is about 6.4 KB. The MP3 is 26,331 bytes. A 1440 × 900 Chrome run requested about 1.04 MB of resource bodies including the HTML. The optional Water illustration loads on demand.
 
 ### Remaining decisions
 

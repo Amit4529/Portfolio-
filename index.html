@@ -200,16 +200,16 @@
             <a href="https://github.com/Amit4529?tab=repositories"><svg aria-hidden="true"><use href="#github"/></svg> All repos <svg aria-hidden="true"><use href="#external"/></svg></a>
           </div>
         </div>
-        <div class="gallery">
+        <div class="gallery" id="project-gallery" role="group" aria-label="Projects">
           <article class="project" id="revox" aria-labelledby="revox-title">
             <div class="poster">
               <img src="assets/revox.webp" alt="" loading="lazy">
-              <span class="issue" aria-hidden="true">01</span>
+              <span class="issue" aria-hidden="true"></span>
               <h3 id="revox-title">Revo<em>X</em></h3>
             </div>
             <div class="synopsis">
               <p class="category">Payment recovery</p>
-              <p>I gave a payment agent eight checks to pass before it can act. If the records disagree, a person takes over.</p>
+              <p>My payment agent runs eight checks and calls in a human when records disagree.</p>
             </div>
             <div class="project-actions">
               <details>
@@ -227,12 +227,12 @@
           <article class="project" id="askneura" aria-labelledby="askneura-title">
             <div class="poster">
               <img src="assets/askneura.webp" alt="" loading="lazy">
-              <span class="issue" aria-hidden="true">02</span>
+              <span class="issue" aria-hidden="true"></span>
               <h3 id="askneura-title">Ask<em>Neura</em></h3>
             </div>
             <div class="synopsis">
               <p class="category">Document search</p>
-              <p>Remember the sentence but lost the PDF? AskNeura searches across documents by meaning.</p>
+              <p>Forgot which PDF you read it in? AskNeura finds the passage by meaning.</p>
             </div>
             <div class="project-actions">
               <details>
@@ -251,12 +251,12 @@
           <article class="project" id="oncoscan" aria-labelledby="oncoscan-title">
             <div class="poster">
               <img src="assets/oncoscan.webp" alt="" loading="lazy">
-              <span class="issue" aria-hidden="true">03</span>
+              <span class="issue" aria-hidden="true"></span>
               <h3 id="oncoscan-title">Onco<em>Scan</em></h3>
             </div>
             <div class="synopsis">
               <p class="category">Computer vision</p>
-              <p>One class had 12,875 images. Another had 239. I trained a skin lesion classifier to handle that imbalance.</p>
+              <p>I trained a skin lesion classifier with 12,875 images in one class and just 239 in another.</p>
             </div>
             <div class="project-actions">
               <details>
@@ -275,12 +275,12 @@
           <article class="project" id="drishtisetu" aria-labelledby="drishtisetu-title">
             <div class="poster">
               <img src="assets/drishtisetu.webp" alt="" loading="lazy">
-              <span class="issue" aria-hidden="true">04</span>
+              <span class="issue" aria-hidden="true"></span>
               <h3 id="drishtisetu-title">Drishti<em>Setu</em></h3>
             </div>
             <div class="synopsis">
               <p class="category">Retinal imaging</p>
-              <p>Our offline screening prototype flags blurry retinal photos for a retake and sends uncertain cases to a doctor.</p>
+              <p>Our offline prototype flags blurry retinal photos and sends uncertain cases to a doctor.</p>
             </div>
             <div class="project-actions">
               <details>
@@ -298,12 +298,12 @@
           <article class="project" id="grieveda" aria-labelledby="grieveda-title">
             <div class="poster">
               <img src="assets/grieveda.webp" alt="" loading="lazy">
-              <span class="issue" aria-hidden="true">05</span>
+              <span class="issue" aria-hidden="true"></span>
               <h3 id="grieveda-title">Grie<em>Veda</em></h3>
             </div>
             <div class="synopsis">
               <p class="category">Civic technology</p>
-              <p>One broken streetlight can generate a dozen complaints. GrieVeda lets neighbors back an existing report.</p>
+              <p>One broken streetlight, one report. Neighbors can back it instead of filing duplicates.</p>
             </div>
             <div class="project-actions">
               <details>
@@ -318,6 +318,19 @@
               </div>
             </div>
           </article>
+        </div>
+        <div class="gallery-controls" hidden>
+          <span class="gallery-count" role="status" aria-atomic="true"></span>
+          <div class="katana" aria-hidden="true">
+            <span class="grip"></span>
+            <span class="steel"></span>
+          </div>
+          <button class="earlier" aria-label="Show previous projects" aria-controls="project-gallery">
+            <svg aria-hidden="true"><use href="#across"/></svg>
+          </button>
+          <button class="later" aria-label="Show more projects" aria-controls="project-gallery">
+            <svg aria-hidden="true"><use href="#across"/></svg>
+          </button>
         </div>
       </div>
     </section>

@@ -120,10 +120,102 @@ async function setStyle(button) {
 }
 for (const button of modes) button.addEventListener('click', () => setStyle(button));
 
+// The same articles drive the scrollable row, its position and the reader.
+const gallery = document.querySelector('.gallery');
+const projects = [...gallery.querySelectorAll('.project')];
+const projectNumber = n => String(n).padStart(2, '0');
+
+function setupGallery() {
+  const controls = document.querySelector('.gallery-controls');
+  const count = controls.querySelector('.gallery-count');
+  const earlier = controls.querySelector('.earlier');
+  const later = controls.querySelector('.later');
+  let step, visible, limit, first, destination;
+  let drag;
+
+  function update() {
+    const index = Math.max(0, Math.min(limit, Math.round(gallery.scrollLeft / step)));
+    if (index === first) return;
+    first = index;
+    const last = first + visible;
+    const range = visible > 1 ? projectNumber(first + 1) + ' – ' + projectNumber(last) : projectNumber(last);
+    count.innerHTML = range + ' <span>/ ' + projectNumber(projects.length) + '</span>';
+    controls.style.setProperty('--read', last / projects.length);
+    earlier.setAttribute('aria-disabled', first === 0);
+    later.setAttribute('aria-disabled', first === limit);
+  }
+
+  function measure() {
+    const styles = getComputedStyle(gallery);
+    visible = Math.min(projects.length, Number(styles.getPropertyValue('--columns')));
+    limit = projects.length - visible;
+    step = projects[0].getBoundingClientRect().width + parseFloat(styles.columnGap);
+    controls.hidden = !limit;
+    first = destination = undefined;
+    update();
+  }
+
+  function slide(index) {
+    destination = Math.max(0, Math.min(limit, index));
+    gallery.scrollTo({ left: destination * step, behavior: motion.matches ? 'smooth' : 'instant' });
+  }
+
+  earlier.addEventListener('click', () => slide((destination ?? first) - 1));
+  later.addEventListener('click', () => slide((destination ?? first) + 1));
+  gallery.addEventListener('scroll', update, { passive: true });
+  for (const type of ['wheel', 'scrollend', 'focusin']) {
+    gallery.addEventListener(type, () => { destination = undefined; }, { passive: true });
+  }
+  gallery.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const index = projects.indexOf(event.target.closest('.project'));
+    const target = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: projects.length - 1 }[event.key];
+    if (!Number.isInteger(target)) return;
+    event.preventDefault();
+    projects[target]?.querySelector('button,summary').focus({ preventScroll: true });
+    if (target < first) slide(target);
+    if (target >= first + visible) slide(target - visible + 1);
+  });
+
+  // Touch and trackpad use native scrolling. Capture a mouse only after a horizontal drag.
+  gallery.addEventListener('pointerdown', event => {
+    destination = undefined;
+    if (event.pointerType !== 'mouse' || event.button || event.target.closest('a')) return;
+    drag = { start: event.clientX, left: gallery.scrollLeft, id: event.pointerId };
+  });
+  gallery.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId || !event.buttons) return;
+    const dx = drag.start - event.clientX;
+    if (!gallery.hasPointerCapture(event.pointerId)) {
+      if (Math.abs(dx) < 6) return;
+      gallery.setPointerCapture(event.pointerId);
+      gallery.classList.add('dragging');
+    }
+    gallery.scrollLeft = drag.left + dx;
+  });
+  function endDrag(event) {
+    if (drag?.id !== event.pointerId) return;
+    const delta = gallery.scrollLeft - drag.left;
+    const start = Math.round(drag.left / step);
+    drag = undefined;
+    if (!gallery.classList.contains('dragging')) return;
+    gallery.classList.remove('dragging');
+    // A short, deliberate pull advances one card. Longer drags snap to the nearest.
+    const move = Math.abs(delta) > 36 ? Math.max(1, Math.round(Math.abs(delta) / step)) : 0;
+    slide(start + Math.sign(delta) * move);
+  }
+  window.addEventListener('pointerup', endDrag);
+  gallery.addEventListener('pointercancel', endDrag);
+  gallery.addEventListener('lostpointercapture', endDrag);
+  measure();
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(gallery);
+  else window.addEventListener('resize', measure);
+}
+if (projects.length) setupGallery();
+
 // Each project works as a native disclosure until the dialog is available.
 const reader = document.querySelector('.reader');
 if (reader.showModal) {
-  const projects = [...document.querySelectorAll('.project')];
   const pages = reader.querySelector('.pages');
   const notes = projects.map(project => project.querySelector('.notes'));
   let current = 0;
@@ -134,6 +226,7 @@ if (reader.showModal) {
     const cover = project.querySelector('.poster').cloneNode(true);
     cover.querySelector('.atmosphere')?.remove();
     cover.querySelector('h3').id = 'reader-title';
+    cover.querySelector('.issue').textContent = projectNumber(current + 1);
     cover.querySelector('img').loading = 'eager';
     pages.replaceChildren(cover, notes[current], project.querySelector('.sources').cloneNode(true));
     reader.querySelector('.pager span').textContent = (current + 1) + ' / ' + projects.length;
@@ -186,13 +279,15 @@ if (motion.matches && 'IntersectionObserver' in window) {
       if (!entry.isIntersecting) continue;
       const element = entry.target;
       arrivals.unobserve(element);
-      if (element.matches('.project, .pull, .skill, .honors li')) {
+      if (element.matches('.pull, .skill, .honors li')) {
         element.style.setProperty('--stagger', Math.min(index++, 4) * 85 + 'ms');
       }
       element.classList.add('arrived');
     }
   }, { threshold: .12 });
-  const targets = '.chapter .eyebrow, .chapter h2, .project, .pull, .window, .skill, .stone, .profiles, .honors li';
+  // Reveal the row once so cards are ready as soon as they slide into view.
+  projects.slice(0, 3).forEach((card, index) => card.style.setProperty('--stagger', index * 85 + 'ms'));
+  const targets = '.chapter .eyebrow, .chapter h2, .gallery, .pull, .window, .skill, .stone, .profiles, .honors li';
   for (const element of document.querySelectorAll(targets)) {
     arrivals.observe(element);
   }
