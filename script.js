@@ -44,6 +44,12 @@ function playOpening(withSound) {
   cue.play().catch(() => { /* The visual opening works without audio. */ });
 }
 
+// Direct links, reduced motion and history restores bypass the entrance.
+if ((!location.hash || location.hash === '#home') && motion.matches &&
+    performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+  opening.showModal?.();
+}
+
 if (opening.open) {
   cue.preload = 'auto';
   cue.volume = 0.64;
@@ -125,123 +131,171 @@ const projects = [...gallery.querySelectorAll('.project')];
 const projectNumber = n => String(n).padStart(2, '0');
 
 function setupGallery() {
+  const track = gallery.querySelector('.project-track');
   const controls = document.querySelector('.gallery-controls');
-  const count = controls.querySelector('.gallery-count');
   const earlier = controls.querySelector('.earlier');
   const later = controls.querySelector('.later');
   const steel = controls.querySelector('.steel');
-  let step, visible, limit, first;
-  let drag, frame, destination;
+  const range = controls.querySelector('.range');
+  controls.querySelector('.total').textContent = '/ ' + projectNumber(projects.length);
+
+  let step, visible, limit, first, target;
+  let slide, progress, drag;
+  let scrolling;
+  const clamp = x => Math.max(0, Math.min(limit * step, x));
+  const translate = x => 'translate3d(' + x + 'px,0,0)';
+  const fill = x => 'scaleX(' + (x / step + visible) / projects.length + ')';
 
   function update() {
-    const position = Math.max(0, Math.min(limit, gallery.scrollLeft / step));
-    steel.style.transform = 'scaleX(' + (position + visible) / projects.length + ')';
-    const index = Math.round(position);
+    if (slide || drag) return;
+    const x = clamp(gallery.scrollLeft);
+    steel.style.transform = fill(x);
+    const index = Math.round(x / step);
     if (index === first) return;
     first = index;
-    const last = first + visible;
-    const range = visible > 1 ? projectNumber(first + 1) + ' – ' + projectNumber(last) : projectNumber(last);
-    count.innerHTML = range + ' <span>/ ' + projectNumber(projects.length) + '</span>';
+    const end = projectNumber(first + visible);
+    range.textContent = visible === 1 ? end : projectNumber(first + 1) + ' – ' + end;
     earlier.setAttribute('aria-disabled', first === 0);
     later.setAttribute('aria-disabled', first === limit);
   }
 
-  function stopSlide() {
-    cancelAnimationFrame(frame);
-    destination = undefined;
-    gallery.classList.remove('gliding');
+  // Measure the rendered position only when changing direction or taking over.
+  function position() {
+    return clamp(gallery.getBoundingClientRect().left - track.getBoundingClientRect().left);
   }
 
-  function measure() {
-    stopSlide();
-    const styles = getComputedStyle(gallery);
-    visible = Math.min(projects.length, Number(styles.getPropertyValue('--columns')));
-    limit = projects.length - visible;
-    step = projects[0].getBoundingClientRect().width + parseFloat(styles.columnGap);
-    controls.hidden = !limit;
-    first = undefined;
+  function cancelAnimations() {
+    slide?.cancel();
+    progress?.cancel();
+    slide = progress = target = undefined;
+  }
+
+  function settle(x) {
+    cancelAnimations();
+    track.style.transform = '';
+    gallery.scrollLeft = x;
+    gallery.classList.remove('gliding', 'dragging');
     update();
   }
 
-  // Keep native snapping suspended through the last frame. Restoring it at
-  // pointerup would jump back to the nearest card before the glide starts.
-  function slide(index, released = false) {
-    cancelAnimationFrame(frame);
-    const from = gallery.scrollLeft;
-    destination = Math.max(0, Math.min(limit, index));
-    const distance = destination * step - from;
-    if (!motion.matches || Math.abs(distance) < 1) {
-      gallery.scrollLeft = from + distance;
-      stopSlide();
-      update();
-      return;
-    }
-    gallery.classList.add('gliding');
-    const start = performance.now();
-    const duration = Math.min(540, (released ? 140 : 240) + 180 * Math.sqrt(Math.abs(distance) / step));
-    function advance(now) {
-      const t = Math.min(1, Math.max(0, (now - start) / duration));
-      // Carry a drag forward immediately, ease in on button and keyboard input.
-      const progress = released ? 1 - (1 - t) ** 3 : t * t * (6 - 8 * t + 3 * t * t);
-      gallery.scrollLeft = from + distance * progress;
-      if (t < 1) frame = requestAnimationFrame(advance);
-      else stopSlide();
-    }
-    frame = requestAnimationFrame(advance);
+  function measure() {
+    const columns = Number(getComputedStyle(gallery).getPropertyValue('--columns'));
+    visible = Math.min(projects.length, columns);
+    limit = projects.length - visible;
+    step = (gallery.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap)) / columns;
+    controls.hidden = !limit;
+    first = undefined;
+    if (drag) {
+      drag = undefined;
+      settle(clamp(Math.round(gallery.scrollLeft / step) * step));
+    } else if (slide) settle(clamp(target * step));
+    else update();
   }
 
-  earlier.addEventListener('click', () => slide((destination ?? first) - 1));
-  later.addEventListener('click', () => slide((destination ?? first) + 1));
-  gallery.addEventListener('scroll', update, { passive: true });
-  gallery.addEventListener('wheel', stopSlide, { passive: true });
-  motion.addEventListener('change', stopSlide);
-  gallery.addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    const index = projects.indexOf(event.target.closest('.project'));
-    const target = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: projects.length - 1 }[event.key];
-    if (!Number.isInteger(target)) return;
-    event.preventDefault();
-    projects[target]?.querySelector('button,summary').focus({ preventScroll: true });
-    if (target < first) slide(target);
-    if (target >= first + visible) slide(target - visible + 1);
-  });
-
-  // Touch and trackpad use native scrolling. Capture a mouse only after a horizontal drag.
-  gallery.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'mouse' || event.button || event.target.closest('a')) {
-      stopSlide();
+  // Animate one track and its indicator on the compositor. Commit native
+  // scroll only once at rest, keeping focus, touch and fragment links native.
+  function go(index, release = false) {
+    const from = position();
+    cancelAnimations();
+    target = Math.max(0, Math.min(limit, index));
+    // End on a physical pixel so native scroll rounding doesn't nudge the
+    // artwork back by a fraction of a pixel when the transform comes off.
+    const scale = window.devicePixelRatio || 1;
+    const to = Math.round(target * step * scale) / scale;
+    const distance = Math.abs(to - from);
+    if (!motion.matches || !track.animate || distance < 1) {
+      settle(to);
       return;
     }
-    cancelAnimationFrame(frame);
-    drag = { start: event.clientX, left: gallery.scrollLeft, id: event.pointerId };
+    const base = gallery.scrollLeft;
+    gallery.classList.add('gliding');
+    const options = {
+      duration: Math.min(610, (release ? 155 : 250) + 205 * Math.sqrt(distance / step)),
+      easing: release ? 'cubic-bezier(.21,.56,.27,1)' : 'cubic-bezier(.35,.05,.24,1)',
+      fill: 'both'
+    };
+    slide = track.animate({ transform: [translate(base - from), translate(base - to)] }, options);
+    progress = steel.animate({ transform: [fill(from), fill(to)] }, options);
+    slide.onfinish = event => {
+      if (slide === event.target) settle(to);
+    };
+  }
+
+  function interrupt() {
+    if (slide) settle(position());
+  }
+
+  earlier.addEventListener('click', () => go((target ?? first) - 1));
+  later.addEventListener('click', () => go((target ?? first) + 1));
+  gallery.addEventListener('scroll', () => {
+    // Don't fire each card's hover effect as it passes under a still pointer.
+    if (!scrolling) gallery.classList.add('scrolling');
+    clearTimeout(scrolling);
+    scrolling = setTimeout(() => {
+      scrolling = undefined;
+      gallery.classList.remove('scrolling');
+    }, 120);
+    update();
+  }, { passive: true });
+  gallery.addEventListener('wheel', event => {
+    if (event.deltaX || event.shiftKey) interrupt();
+  }, { passive: true });
+  motion.addEventListener('change', () => { if (slide) settle(target * step); });
+  gallery.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'Tab') return interrupt();
+    const index = projects.indexOf(event.target.closest('.project'));
+    const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: projects.length - 1 }[event.key];
+    if (!Number.isInteger(next)) return;
+    event.preventDefault();
+    projects[next]?.querySelector('button,summary').focus({ preventScroll: true });
+    const start = target ?? first;
+    if (next < start) go(next);
+    if (next >= start + visible) go(next - visible + 1);
+  });
+
+  // Let the browser handle touch and trackpad momentum. Mouse dragging
+  // follows the pointer directly, without a separate easing loop.
+  gallery.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button || event.target.closest('a')) {
+      interrupt();
+      return;
+    }
+    const left = position();
+    const base = gallery.scrollLeft;
+    if (slide) {
+      cancelAnimations();
+      track.style.transform = translate(base - left);
+      steel.style.transform = fill(left);
+    }
+    drag = { id: event.pointerId, start: event.clientX, left, base, x: left };
   });
   gallery.addEventListener('pointermove', event => {
     if (drag?.id !== event.pointerId || !event.buttons) return;
     const dx = drag.start - event.clientX;
     if (!gallery.hasPointerCapture(event.pointerId)) {
-      if (Math.abs(dx) < 6) return;
+      if (Math.abs(dx) < 5) return;
       gallery.setPointerCapture(event.pointerId);
       gallery.classList.add('dragging', 'gliding');
     }
-    gallery.scrollLeft = drag.left + dx;
+    drag.x = clamp(drag.left + dx);
+    track.style.transform = translate(drag.base - drag.x);
+    steel.style.transform = fill(drag.x);
   });
-  function endDrag(event) {
+  function release(event) {
     if (drag?.id !== event.pointerId) return;
-    const delta = gallery.scrollLeft - drag.left;
-    const start = Math.round(drag.left / step);
+    const { left, x } = drag;
     drag = undefined;
-    if (!gallery.classList.contains('dragging')) {
-      if (destination !== undefined) slide(first, true);
-      return;
-    }
+    if (!gallery.classList.contains('gliding')) return;
     gallery.classList.remove('dragging');
-    // A short, deliberate pull advances one card. Longer drags snap to the nearest.
-    const move = Math.abs(delta) > 36 ? Math.max(1, Math.round(Math.abs(delta) / step)) : 0;
-    slide(start + Math.sign(delta) * move, true);
+    const delta = x - left;
+    let index = Math.round(x / step);
+    if (Math.abs(delta) > 36 && index === Math.round(left / step)) index += Math.sign(delta);
+    go(index, true);
   }
-  window.addEventListener('pointerup', endDrag);
-  gallery.addEventListener('pointercancel', endDrag);
-  gallery.addEventListener('lostpointercapture', endDrag);
+  window.addEventListener('pointerup', release);
+  gallery.addEventListener('pointercancel', release);
+  gallery.addEventListener('lostpointercapture', release);
   measure();
   if (window.ResizeObserver) new ResizeObserver(measure).observe(gallery);
   else window.addEventListener('resize', measure);

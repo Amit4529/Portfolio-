@@ -76,14 +76,6 @@
     <div class="blade"></div>
     <div class="sparks"></div>
   </dialog>
-  <script>
-    // Open before the first paint. The form also works if the main script fails.
-    if ((!location.hash || location.hash === '#home') &&
-        matchMedia('(prefers-reduced-motion: no-preference)').matches &&
-        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
-      document.querySelector('.opening').showModal?.();
-    }
-  </script>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -178,11 +170,17 @@
       <a href="#story">About</a>
       <a href="#contact">Contact</a>
       <a href="#open-source">Open Source</a>
-      <a class="resume" href="assets/Amit-Raj.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé <svg aria-hidden="true"><use href="#external"/></svg></a>
+      <a class="resume" href="assets/Amit-Raj.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">
+          <svg class="resume-page" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9ZM13 2v7h7M8 13h8m-8 4h6"/>
+          </svg>
+          Résumé
+          <svg class="resume-arrow" aria-hidden="true"><use href="#external"/></svg>
+        </a>
     </nav>
   </header>
   <main>
-    <section id="home" aria-labelledby="title">
+    <section id="home" aria-label="Home">
       <picture class="scene">
         <source media="(max-width: 680px) and (max-aspect-ratio: 1/1)" srcset="assets/sun-mobile.webp">
         <img src="assets/sun.webp" fetchpriority="high" alt="">
@@ -226,161 +224,163 @@
           </div>
         </div>
         <div class="gallery" id="project-gallery" role="group" aria-label="Projects">
-          <article class="project" id="revox" aria-labelledby="revox-title">
-            <div class="poster">
-              <img src="assets/revox.webp" alt="" loading="lazy">
-              <span class="issue" aria-hidden="true"></span>
-              <h3 id="revox-title">Revo<em>X</em></h3>
-            </div>
-            <div class="synopsis">
-              <p class="category"><svg aria-hidden="true"><use href="#payment"/></svg>Payment recovery agent</p>
-              <ul class="stack" aria-label="Technologies"><li>TypeScript</li><li>Prisma</li><li>Twilio</li></ul>
-            </div>
-            <div class="project-actions">
-              <details>
-                <summary aria-label="How RevoX works">How it works <svg aria-hidden="true"><use href="#across"/></svg></summary>
-                <div class="notes">
-                  <p class="note-label">The problem</p>
-                  <p>A payment can reach a merchant before the app gets confirmation. An early reminder could ask someone to pay twice.</p>
-                  <p class="note-label">How it works</p>
-                  <ol class="flow">
-                    <li><svg aria-hidden="true"><use href="#payment"/></svg>Razorpay event</li>
-                    <li><svg aria-hidden="true"><use href="#shield"/></svg>Policy checks</li>
-                    <li><svg aria-hidden="true"><use href="#phone"/></svg>Call or review</li>
-                  </ol>
-                  <p>RevoX matches payment records in five stages. Before Twilio can call, <strong>eight checks</strong> screen for disputes, opt-outs and other reasons to stop. Unclear cases go to a person.</p>
-                </div>
-              </details>
-              <div class="sources">
-                <a href="https://github.com/Amit4529/RevoX" aria-label="RevoX source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+          <div class="project-track">
+            <article class="project" id="revox" aria-labelledby="revox-title">
+              <div class="poster">
+                <img src="assets/revox.webp" alt="" loading="lazy">
+                <span class="issue" aria-hidden="true"></span>
+                <h3 id="revox-title">Revo<em>X</em></h3>
               </div>
-            </div>
-          </article>
-          <article class="project" id="askneura" aria-labelledby="askneura-title">
-            <div class="poster">
-              <img src="assets/askneura.webp" alt="" loading="lazy">
-              <span class="issue" aria-hidden="true"></span>
-              <h3 id="askneura-title">Ask<em>Neura</em></h3>
-            </div>
-            <div class="synopsis">
-              <p class="category"><svg aria-hidden="true"><use href="#doc"/></svg>AI search across PDFs</p>
-              <ul class="stack" aria-label="Technologies"><li>FastAPI</li><li>LangChain</li><li>FAISS</li></ul>
-            </div>
-            <div class="project-actions">
-              <details>
-                <summary aria-label="How AskNeura works">How it works <svg aria-hidden="true"><use href="#across"/></svg></summary>
-                <div class="notes">
-                  <p class="note-label">The problem</p>
-                  <p>You remember the idea, but the author used different words. A keyword search can miss the right paragraph across a stack of PDFs.</p>
-                  <p class="note-label">How it works</p>
-                  <ol class="flow">
-                    <li><svg aria-hidden="true"><use href="#doc"/></svg>PDF passages</li>
-                    <li><svg aria-hidden="true"><use href="#vector"/></svg>FAISS search</li>
-                    <li><svg aria-hidden="true"><use href="#agent"/></svg>LLM answer</li>
-                  </ol>
-                  <p>I used MiniLM to encode passages by meaning. FastAPI retrieves the closest matches as context for the language model. <strong>Retrieval took under a second</strong> in my multi-document tests.</p>
-                </div>
-              </details>
-              <div class="sources">
-                <a href="https://github.com/Amit4529/Rag-Project" aria-label="AskNeura source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
-                <a href="https://rag-project-phi.vercel.app/" aria-label="AskNeura live demo"><svg aria-hidden="true"><use href="#play"/></svg> Demo</a>
+              <div class="synopsis">
+                <p class="category"><svg aria-hidden="true"><use href="#payment"/></svg>Payment recovery agent</p>
+                <ul class="stack" aria-label="Technologies"><li>TypeScript</li><li>Prisma</li><li>Twilio</li></ul>
               </div>
-            </div>
-          </article>
-          <article class="project" id="oncoscan" aria-labelledby="oncoscan-title">
-            <div class="poster">
-              <img src="assets/oncoscan.webp" alt="" loading="lazy">
-              <span class="issue" aria-hidden="true"></span>
-              <h3 id="oncoscan-title">Onco<em>Scan</em></h3>
-            </div>
-            <div class="synopsis">
-              <p class="category"><svg aria-hidden="true"><use href="#scan"/></svg>Skin lesion classifier</p>
-              <ul class="stack" aria-label="Technologies"><li>Python</li><li>TensorFlow</li><li>EfficientNet</li></ul>
-            </div>
-            <div class="project-actions">
-              <details>
-                <summary aria-label="How OncoScan works">How it works <svg aria-hidden="true"><use href="#across"/></svg></summary>
-                <div class="notes">
-                  <p class="note-label">The problem</p>
-                  <p>One class had 12,875 images and another had 239. A classifier could score well overall while missing the rare cases.</p>
-                  <p class="note-label">How it works</p>
-                  <ol class="flow">
-                    <li><svg aria-hidden="true"><use href="#scan"/></svg>Image + metadata</li>
-                    <li><svg aria-hidden="true"><use href="#ml"/></svg>EfficientNet-B4</li>
-                    <li><svg aria-hidden="true"><use href="#chart"/></svg>8 classes</li>
-                  </ol>
-                  <p>I oversampled rare classes and used focal loss to give harder examples more weight. The research model reached <strong>88.2% accuracy on 3,800 held-out images</strong>.</p>
+              <div class="project-actions">
+                <details>
+                  <summary aria-label="How RevoX works">How it works <svg aria-hidden="true"><use href="#across"/></svg></summary>
+                  <div class="notes">
+                    <p class="note-label">The problem</p>
+                    <p>A payment can reach a merchant before the app gets confirmation. An early reminder could ask someone to pay twice.</p>
+                    <p class="note-label">How it works</p>
+                    <ol class="flow">
+                      <li><svg aria-hidden="true"><use href="#payment"/></svg>Razorpay event</li>
+                      <li><svg aria-hidden="true"><use href="#shield"/></svg>Policy checks</li>
+                      <li><svg aria-hidden="true"><use href="#phone"/></svg>Call or review</li>
+                    </ol>
+                    <p>RevoX matches payment records in five stages. Before Twilio can call, <strong>eight checks</strong> screen for disputes, opt-outs and other reasons to stop. Unclear cases go to a person.</p>
+                  </div>
+                </details>
+                <div class="sources">
+                  <a href="https://github.com/Amit4529/RevoX" aria-label="RevoX source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
                 </div>
-              </details>
-              <div class="sources">
-                <a href="https://github.com/Amit4529/OncoScan---Skin-Cancer-Detection" aria-label="OncoScan source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
-                <a href="https://oncoscan-skin-cancer-detection.vercel.app/" aria-label="OncoScan live demo"><svg aria-hidden="true"><use href="#play"/></svg> Demo</a>
               </div>
-            </div>
-          </article>
-          <article class="project" id="drishtisetu" aria-labelledby="drishtisetu-title">
-            <div class="poster">
-              <img src="assets/drishtisetu.webp" alt="" loading="lazy">
-              <span class="issue" aria-hidden="true"></span>
-              <h3 id="drishtisetu-title">Drishti<em>Setu</em></h3>
-            </div>
-            <div class="synopsis">
-              <p class="category"><svg aria-hidden="true"><use href="#eye"/></svg>Offline retinal screening</p>
-              <ul class="stack" aria-label="Technologies"><li>MATLAB</li><li>ResNet</li><li>Grad-CAM</li></ul>
-            </div>
-            <div class="project-actions">
-              <details>
-                <summary aria-label="How DrishtiSetu works">How it works <svg aria-hidden="true"><use href="#across"/></svg></summary>
-                <div class="notes">
-                  <p class="note-label">The problem</p>
-                  <p>In an offline screening camp, a blurry retinal photo can go unnoticed until the patient has already left.</p>
-                  <p class="note-label">How it works</p>
-                  <ol class="flow">
-                    <li><svg aria-hidden="true"><use href="#eye"/></svg>Retinal photo</li>
-                    <li><svg aria-hidden="true"><use href="#checklist"/></svg>Quality check</li>
-                    <li><svg aria-hidden="true"><use href="#ml"/></svg>Dual grading</li>
-                  </ol>
-                  <p>Our team’s MATLAB prototype asks for a retake on the spot. If ResNet-50 and EfficientNet-B0 disagree, a clinician can review the scan alongside a <strong>Grad-CAM heatmap</strong>.</p>
+            </article>
+            <article class="project" id="askneura" aria-labelledby="askneura-title">
+              <div class="poster">
+                <img src="assets/askneura.webp" alt="" loading="lazy">
+                <span class="issue" aria-hidden="true"></span>
+                <h3 id="askneura-title">Ask<em>Neura</em></h3>
+              </div>
+              <div class="synopsis">
+                <p class="category"><svg aria-hidden="true"><use href="#doc"/></svg>AI search across PDFs</p>
+                <ul class="stack" aria-label="Technologies"><li>FastAPI</li><li>LangChain</li><li>FAISS</li></ul>
+              </div>
+              <div class="project-actions">
+                <details>
+                  <summary aria-label="How AskNeura works">How it works <svg aria-hidden="true"><use href="#across"/></svg></summary>
+                  <div class="notes">
+                    <p class="note-label">The problem</p>
+                    <p>You remember the idea, but the author used different words. A keyword search can miss the right paragraph across a stack of PDFs.</p>
+                    <p class="note-label">How it works</p>
+                    <ol class="flow">
+                      <li><svg aria-hidden="true"><use href="#doc"/></svg>PDF passages</li>
+                      <li><svg aria-hidden="true"><use href="#vector"/></svg>FAISS search</li>
+                      <li><svg aria-hidden="true"><use href="#agent"/></svg>LLM answer</li>
+                    </ol>
+                    <p>I used MiniLM to encode passages by meaning. FastAPI retrieves the closest matches as context for the language model. <strong>Retrieval took under a second</strong> in my multi-document tests.</p>
+                  </div>
+                </details>
+                <div class="sources">
+                  <a href="https://github.com/Amit4529/Rag-Project" aria-label="AskNeura source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+                  <a href="https://rag-project-phi.vercel.app/" aria-label="AskNeura live demo"><svg aria-hidden="true"><use href="#play"/></svg> Demo</a>
                 </div>
-              </details>
-              <div class="sources">
-                <a href="https://github.com/Amit4529/Drishti-Setu" aria-label="DrishtiSetu source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
               </div>
-            </div>
-          </article>
-          <article class="project" id="grieveda" aria-labelledby="grieveda-title">
-            <div class="poster">
-              <img src="assets/grieveda.webp" alt="" loading="lazy">
-              <span class="issue" aria-hidden="true"></span>
-              <h3 id="grieveda-title">Grie<em>Veda</em></h3>
-            </div>
-            <div class="synopsis">
-              <p class="category"><svg aria-hidden="true"><use href="#pin"/></svg>Civic complaint routing</p>
-              <ul class="stack" aria-label="Technologies"><li>Flask</li><li>PyTorch</li><li>DistilBERT</li></ul>
-            </div>
-            <div class="project-actions">
-              <details>
-                <summary aria-label="How GrieVeda works">How it works <svg aria-hidden="true"><use href="#across"/></svg></summary>
-                <div class="notes">
-                  <p class="note-label">The problem</p>
-                  <p>Residents can describe the same broken streetlight in different languages. Each report needs to reach the right department.</p>
-                  <p class="note-label">How it works</p>
-                  <ol class="flow">
-                    <li><svg aria-hidden="true"><use href="#chat"/></svg>Local language</li>
-                    <li><svg aria-hidden="true"><use href="#ml"/></svg>DistilBERT</li>
-                    <li><svg aria-hidden="true"><use href="#pin"/></svg>Issue category</li>
-                  </ol>
-                  <p>The Flask API translates a report into English, then DistilBERT predicts <strong>one of five issue categories</strong>. The prototype also lets neighbors support an existing report.</p>
+            </article>
+            <article class="project" id="oncoscan" aria-labelledby="oncoscan-title">
+              <div class="poster">
+                <img src="assets/oncoscan.webp" alt="" loading="lazy">
+                <span class="issue" aria-hidden="true"></span>
+                <h3 id="oncoscan-title">Onco<em>Scan</em></h3>
+              </div>
+              <div class="synopsis">
+                <p class="category"><svg aria-hidden="true"><use href="#scan"/></svg>Skin lesion classifier</p>
+                <ul class="stack" aria-label="Technologies"><li>Python</li><li>TensorFlow</li><li>EfficientNet</li></ul>
+              </div>
+              <div class="project-actions">
+                <details>
+                  <summary aria-label="How OncoScan works">How it works <svg aria-hidden="true"><use href="#across"/></svg></summary>
+                  <div class="notes">
+                    <p class="note-label">The problem</p>
+                    <p>One class had 12,875 images and another had 239. A classifier could score well overall while missing the rare cases.</p>
+                    <p class="note-label">How it works</p>
+                    <ol class="flow">
+                      <li><svg aria-hidden="true"><use href="#scan"/></svg>Image + metadata</li>
+                      <li><svg aria-hidden="true"><use href="#ml"/></svg>EfficientNet-B4</li>
+                      <li><svg aria-hidden="true"><use href="#chart"/></svg>8 classes</li>
+                    </ol>
+                    <p>I oversampled rare classes and used focal loss to give harder examples more weight. The research model reached <strong>88.2% accuracy on 3,800 held-out images</strong>.</p>
+                  </div>
+                </details>
+                <div class="sources">
+                  <a href="https://github.com/Amit4529/OncoScan---Skin-Cancer-Detection" aria-label="OncoScan source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+                  <a href="https://oncoscan-skin-cancer-detection.vercel.app/" aria-label="OncoScan live demo"><svg aria-hidden="true"><use href="#play"/></svg> Demo</a>
                 </div>
-              </details>
-              <div class="sources">
-                <a href="https://github.com/Amit4529/GrieVeda" aria-label="GrieVeda source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
               </div>
-            </div>
-          </article>
+            </article>
+            <article class="project" id="drishtisetu" aria-labelledby="drishtisetu-title">
+              <div class="poster">
+                <img src="assets/drishtisetu.webp" alt="" loading="lazy">
+                <span class="issue" aria-hidden="true"></span>
+                <h3 id="drishtisetu-title">Drishti<em>Setu</em></h3>
+              </div>
+              <div class="synopsis">
+                <p class="category"><svg aria-hidden="true"><use href="#eye"/></svg>Offline retinal screening</p>
+                <ul class="stack" aria-label="Technologies"><li>MATLAB</li><li>ResNet</li><li>Grad-CAM</li></ul>
+              </div>
+              <div class="project-actions">
+                <details>
+                  <summary aria-label="How DrishtiSetu works">How it works <svg aria-hidden="true"><use href="#across"/></svg></summary>
+                  <div class="notes">
+                    <p class="note-label">The problem</p>
+                    <p>In an offline screening camp, a blurry retinal photo can go unnoticed until the patient has already left.</p>
+                    <p class="note-label">How it works</p>
+                    <ol class="flow">
+                      <li><svg aria-hidden="true"><use href="#eye"/></svg>Retinal photo</li>
+                      <li><svg aria-hidden="true"><use href="#checklist"/></svg>Quality check</li>
+                      <li><svg aria-hidden="true"><use href="#ml"/></svg>Dual grading</li>
+                    </ol>
+                    <p>Our team’s MATLAB prototype asks for a retake on the spot. If ResNet-50 and EfficientNet-B0 disagree, a clinician can review the scan alongside a <strong>Grad-CAM heatmap</strong>.</p>
+                  </div>
+                </details>
+                <div class="sources">
+                  <a href="https://github.com/Amit4529/Drishti-Setu" aria-label="DrishtiSetu source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+                </div>
+              </div>
+            </article>
+            <article class="project" id="grieveda" aria-labelledby="grieveda-title">
+              <div class="poster">
+                <img src="assets/grieveda.webp" alt="" loading="lazy">
+                <span class="issue" aria-hidden="true"></span>
+                <h3 id="grieveda-title">Grie<em>Veda</em></h3>
+              </div>
+              <div class="synopsis">
+                <p class="category"><svg aria-hidden="true"><use href="#pin"/></svg>Civic complaint routing</p>
+                <ul class="stack" aria-label="Technologies"><li>Flask</li><li>PyTorch</li><li>DistilBERT</li></ul>
+              </div>
+              <div class="project-actions">
+                <details>
+                  <summary aria-label="How GrieVeda works">How it works <svg aria-hidden="true"><use href="#across"/></svg></summary>
+                  <div class="notes">
+                    <p class="note-label">The problem</p>
+                    <p>Residents can describe the same broken streetlight in different languages. Each report needs to reach the right department.</p>
+                    <p class="note-label">How it works</p>
+                    <ol class="flow">
+                      <li><svg aria-hidden="true"><use href="#chat"/></svg>Local language</li>
+                      <li><svg aria-hidden="true"><use href="#ml"/></svg>DistilBERT</li>
+                      <li><svg aria-hidden="true"><use href="#pin"/></svg>Issue category</li>
+                    </ol>
+                    <p>The Flask API translates a report into English, then DistilBERT predicts <strong>one of five issue categories</strong>. The prototype also lets neighbors support an existing report.</p>
+                  </div>
+                </details>
+                <div class="sources">
+                  <a href="https://github.com/Amit4529/GrieVeda" aria-label="GrieVeda source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
         <div class="gallery-controls" hidden>
-          <span class="gallery-count" role="status" aria-atomic="true"></span>
+          <span class="gallery-count" role="status" aria-atomic="true"><span class="range"></span> <span class="total"></span></span>
           <div class="katana" aria-hidden="true">
             <span class="grip"></span>
             <span class="edge"><span class="steel"></span></span>
@@ -422,11 +422,11 @@
         </div>
       </div>
     </section>
-    <section id="story" class="chapter" aria-labelledby="story-title">
+    <section id="story" class="chapter" aria-labelledby="story-label">
       <div class="wrap bio">
         <div class="window"><img src="assets/mountain.webp" loading="lazy" alt=""></div>
         <div>
-          <p class="eyebrow">About me</p>
+          <p class="eyebrow" id="story-label">About me</p>
           <h2 id="story-title">Amit <span>Raj</span></h2>
           <p>Competitive programming taught me to hunt for the one input that breaks my solution. I bring that habit to backend engineering and machine learning.</p>
           <p><strong>An AI agent can make the right call twice. Sometimes that’s the bug.</strong> I like figuring out how to ground a model’s answers in evidence and make its actions safe to retry.</p>

@@ -95,8 +95,6 @@
       glow(.58,.49,.23,'#ff730e');
     } else if (name === 'grieveda') {
       glow(.23,.8,.17,gold);
-    } else if (name === 'multilingo') {
-      scatter('spray',6,ice,.46,.85,.37,.56,3,4);
     } else if (name === 'askneura') {
       scatter('ember',6,gold,.32,.79,.55,.72,2.2,6);
     } else if (name === 'oncoscan') {
