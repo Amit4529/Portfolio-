@@ -4,23 +4,23 @@
 
 Use one static document at the repository root. The first render contains all seven chapters, their links and the project summaries. CSS handles the layout and typography. Two deferred scripts add optional interactions, sound and ambient effects. A static host can serve these files directly over HTTPS. Local development uses a static server at the repository root. Relative asset paths support a GitHub Pages subdirectory. No runtime packages, tracking, backend or build step.
 
-- index.html owns the content, source links, accessible headings and metadata. Home, Projects, Open source, Story, Skills, Achievements and Contact use permanent fragment links. The header provides direct links to Work, About, Contact and Open Source, followed by the résumé selector. About links to Skills and Achievements.
+- index.html owns the content, source links, accessible headings and metadata. Home, Projects, Open source, Story, Skills, Achievements and Contact use permanent fragment links. The header provides direct links to Work, About, Contact and Open Source, followed by a direct link to the résumé PDF. About links to Skills and Achievements.
 - styles.css owns typography, spacing, responsive art direction, brush lettering and illustrations, focus indicators and motion preferences. Maintain a readable layout at 320 CSS pixels and above.
 - script.js handles the entrance, opening cue, scene choice, section links, project gallery and reader. scenery.js adds light and particles over the artwork. Use native controls, retain keyboard access and restore focus on dismissal. All résumé and project links should remain usable with scripting disabled.
-- assets/ contains locally hosted WebP illustrations, fonts and licenses, the site emblem, a short original MP3 and two résumé PDFs. No network font or image dependencies. The plan and source sit together in the checkout.
-- Set the name on the left and the illustration to the right. On narrow phones the name sits below the main subject. A hanafuda emblem links home. The two breathing styles use separate still illustrations and individual phone compositions. Use Permanent Marker for all headings and the opening seal, with Onest for reading. The Sun palette pairs cream and vermilion. Water uses the same cream with a blue accent. The résumé dropdown uses the earlier sunset portrait. The optional opening starts from a visitor gesture and the music stops with the reveal. Section links ease into position. Direct scrolling stays native.
-- Keep critical loading small. Keep the hero under 500 KB and measure the scripts and initial load after each change. Prioritize the hero, defer later images, reserve their dimensions and load PDFs on request.
+- assets/ contains locally hosted WebP illustrations, fonts and licenses, the site emblem, a short original MP3 and a single résumé PDF. No network font or image dependencies. The plan and source sit together in the checkout.
+- Set the name on the left and the illustration to the right. On narrow phones the name sits below the main subject. A hanafuda emblem links home. The two breathing styles use separate still illustrations and individual phone compositions. Use Permanent Marker for all headings and the opening seal, with Onest for reading. The Sun palette pairs cream and vermilion. Water uses the same cream with a blue accent. The optional opening starts from a visitor gesture and the music stops with the reveal. Section links ease into position. Direct scrolling stays native.
+- Keep critical loading small. Keep the hero under 500 KB and measure the scripts and initial load after each change. Prioritize the hero, defer later images, reserve their dimensions and load the PDF on request.
 
 ## Content decisions
 
-Open with the question of when an AI agent should call in a person. Explain the eight checks in RevoX. Give each project a concrete problem, technical notes and a repository link. Keep team prototypes distinct from personal contributions. Preserve held-out test context on model results. Explain education, Azure credentials, programming contests and Amazon ML Summer School selection separately. Keep direct email and profile links. Use the original backend and ML PDFs as separate choices. Both include the supplied phone number. The résumés disagree about OncoScan's date, so omit the date from the web copy.
+Open with the question of when an AI agent should call in a person. Explain the eight checks in RevoX. Give each project a concrete problem, technical notes and a repository link. Keep team prototypes distinct from personal contributions. Preserve held-out test context on model results. Explain education, Azure credentials, programming contests and Amazon ML Summer School selection separately. Keep direct email and profile links. Use the supplied one-page résumé unchanged. It includes the phone number and academic details. Keep the About copy focused on engineering interests, with no grades or named projects.
 
 ## Progress
 
 - [x] Clone Amit4529/Portfolio- into E:\Codex\Portfolio- and check the empty main branch.
 - [x] Review both supplied résumés and embedded links, compare the three design references and record the architecture.
 - [x] Produce static key art, supporting illustrations and local type.
-- [x] Write the seven chapters, project details, résumé selector and contact options.
+- [x] Write the seven chapters, project details, résumé link and contact options.
 - [x] Implement adaptive layouts, keyboard controls and lightweight motion.
 - [x] Check desktop and mobile rendering, anchors, links, dialogs, reduced motion and asset budgets.
 - [x] Record the verified result and any remaining assumptions here.
@@ -30,7 +30,7 @@ Open with the question of when an AI agent should call in a person. Explain the 
 - [x] Draw an inline fire and water crest around Amit Raj, sweep a diagonal blade of light through the crest, scatter sparks and part the two dark panels. The home text appears as the panels open.
 - [x] Skip the opening on pointer, keyboard or scroll input and for direct chapter links. Avoid replay on browser history traversal.
 - [x] Reveal headings as they enter the viewport. Stagger list rows once. Add short bursts of embers or droplets, a ring around the selected breathing style and a sliding project gallery on wide screens. Keep all character art still.
-- [x] Honor reduced motion throughout. Use native details for technical notes without scripting and for résumé choices.
+- [x] Honor reduced motion throughout. Use native details for technical notes without scripting.
 
 ## First redesign
 
@@ -51,7 +51,7 @@ Open with the question of when an AI agent should call in a person. Explain the 
 ## Selected work and open source
 
 - [x] Feature RevoX and AskNeura first, then OncoScan, [DrishtiSetu](https://github.com/Amit4529/Drishti-Setu) and [GrieVeda](https://github.com/Amit4529/GrieVeda). Credit DrishtiSetu as a team prototype.
-- [x] Show five illustrated covers with summaries, project notes and direct links. Keep a stable fragment for each visible project. Use a native dialog with previous and next buttons, arrow keys, Escape and focus return. With scripting disabled, each card has an inline disclosure.
+- [x] Show five illustrated covers with project types, technologies and direct links. Keep a stable fragment for each visible project. Use a native dialog with previous and next buttons, arrow keys, Escape and focus return. With scripting disabled, each card has an inline disclosure.
 - [x] Add an Open source chapter under #open-source, linked from the gallery and header. Link directly to [ListenBrainz #4091](https://github.com/metabrainz/listenbrainz-server/pull/4091) and [DevTrack #4093](https://github.com/Priyanshu-byte-coder/devtrack/pull/4093). Confirm the author and merge dates against GitHub.
 - [x] Verify code and demo links, signed-out access to the public pull request search, reader controls, keyboard behavior, reduced motion and phone layouts.
 - [x] Keep the changes local.
@@ -62,7 +62,7 @@ The two entries and their count are a snapshot of public external merges by Amit
 
 - [x] Retain the original WebP files. Overlay soft light, sparks, glints, petals and reflected light. Match artwork positions to each crop on resize.
 - [x] Pause the effects outside the viewport, behind the project dialog and on hidden tabs. Provide a pause control beside the scene buttons. Honor reduced motion and allow the controls to work without sound.
-- [x] Replace the chapter menu with direct navigation at all sizes. Move Open Source beside Contact and give the final button to the two résumé PDFs.
+- [x] Replace the chapter menu with direct navigation at all sizes. Move Open Source beside Contact and link the résumé from the final button.
 - [x] Add the original cue First Light in assets/first-light.mp3. The cue uses synthesized plucked strings, drums, breath and chime, mixed into a stereo MP3 of about 1.65 seconds. No audio library or external media service runs in the browser.
 - [x] Stop the cue on pointer, key or scroll input, page hide and reduced motion. Deep links and history traversal skip the intro.
 
@@ -84,22 +84,32 @@ The two entries and their count are a snapshot of public external merges by Amit
 ### Adding a project
 
 1. Place a new cover in `assets/`. Copy one complete `<article class="project">` inside `.gallery` in `index.html`. Its position in the document sets its order.
-2. Give the article a unique ID. Update the heading ID and matching `aria-labelledby`, the name, image path, category, summary, notes and links. Update the accessible labels on the notes, repository and demo. Drop the demo link if unavailable.
+2. Give the article a unique ID. Update the heading ID and matching `aria-labelledby`, the name, image path, category icon, type, technology list, problem, three flow steps, technical explanation and links. Update the accessible labels on the notes, repository and demo. Drop the demo link if unavailable.
 3. Keep the empty `.issue` span. CSS numbers the gallery. The reader, navigation and progress indicator use the same article list. No changes to the layout or scripts are needed.
 4. Reload the page, check the new fragment link and open the project notes.
 
+## Résumé, About and gallery refinement
+
+- [x] Replace the résumé selector with one direct PDF link. Verify the served file byte for byte against the supplied résumé. Remove the two older copies from the site.
+- [x] Rewrite About around reliable backend services and ML decisions. Keep the course and university, drop the CGPA and remove references to specific projects.
+- [x] Keep five skill groups. Add JavaScript, retrieval, vector search, Claude Code and Codex. Keep the existing Algorithms panel.
+- [x] Replace long card summaries with a project type, a small icon and three technologies. Add a problem, a three-step diagram and an implementation detail to each project. Cross-check against the résumé and repository sources, including the Flask classifier in GrieVeda.
+- [x] Measure drag release before and after the fix. Keep snapping disabled throughout the glide, then restore native scrolling. The katana tracks the current position. Keep trackpad and touch input native and respect reduced motion.
+- [x] Add short highlights to navigation links and reveal the diagram connectors in order. Keep the opening, illustrations and two theme options.
+- [x] Verify the 18 viewport sizes, small phone layouts, project dialogs, keyboard navigation, drag, touch and a temporary sixth card in Chrome.
+
 ## Local handoff
 
-Open index.html directly in a browser. For HTTP testing, serve this directory using a static server such as "npx serve ." from the repository root. Editing the HTML is sufficient to update a project. Keep the PDF filenames stable when replacing either résumé.
+Open index.html directly in a browser. For HTTP testing, serve this directory using a static server such as "npx serve ." from the repository root. Editing the HTML is sufficient to update a project. Keep the PDF at `assets/Amit-Raj.pdf` when replacing the résumé.
 
-Interaction checks in headless Chrome covered 18 emulated viewport sizes from 320 to 2560 pixels wide, including 390 × 844 and 1440 × 900. No horizontal overflow was detected. Tested opening completion and skipping, section navigation, the project reader, theme changes, Escape and focus return, reduced motion, both PDF responses and access without JavaScript. The email test intercepted the clipboard write to verify the address. The previous link check covered all five featured repositories, both featured demo pages and two pull requests. They returned HTTP 200 at the time. No live inference, sign-ins or physical device testing in this pass.
+Interaction checks in headless Chrome covered 18 emulated viewport sizes from 320 to 2560 pixels wide, including 390 × 844 and 1440 × 900. No horizontal overflow was detected. Tested opening completion and skipping, section navigation, the project reader, theme changes, Escape and focus return, reduced motion, the single résumé PDF and access without JavaScript. The email test intercepted the clipboard write to verify the address. The previous link check covered all five featured repositories, both featured demo pages and two pull requests. They returned HTTP 200 at the time. No live inference, sign-ins or physical device testing in this pass.
 
-The Sun scene is 278,216 bytes on desktop and 165,642 bytes on phones. The optional Water scene is 370,152 bytes on desktop and 181,130 bytes on phones. The main script is about 16 KB and scenery.js is about 6.4 KB. The MP3 is 26,331 bytes. A 1440 × 900 Chrome run requested about 1.04 MB of resource bodies including the HTML. The optional Water illustration loads on demand.
+The Sun scene is 278,216 bytes on desktop and 165,642 bytes on phones. The optional Water scene is 370,152 bytes on desktop and 181,130 bytes on phones. The main script is about 17 KB and scenery.js is about 6.4 KB. The MP3 is 26,331 bytes. A 1440 × 900 Chrome run requested about 1.05 MB of resource bodies including the HTML. The optional Water illustration loads on demand.
 
 ### Remaining decisions
 
 - [ ] Confirm the correct OncoScan date before adding a project timeline.
-- [ ] Publish only after Amit requests a push. The current delivery is a local Git commit. Both linked PDFs contain the supplied phone number.
+- [ ] Publish only after Amit requests a push. The current delivery is a local Git commit. The linked PDF contains the supplied phone number.
 
 ## Artwork record
 

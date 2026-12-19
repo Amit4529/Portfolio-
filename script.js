@@ -1,4 +1,3 @@
-const resume = document.querySelector('.resume');
 const copyEmail = document.querySelector('.copy');
 const statusMessage = document.querySelector('.status');
 
@@ -130,42 +129,72 @@ function setupGallery() {
   const count = controls.querySelector('.gallery-count');
   const earlier = controls.querySelector('.earlier');
   const later = controls.querySelector('.later');
-  let step, visible, limit, first, destination;
-  let drag;
+  const steel = controls.querySelector('.steel');
+  let step, visible, limit, first;
+  let drag, frame, destination;
 
   function update() {
-    const index = Math.max(0, Math.min(limit, Math.round(gallery.scrollLeft / step)));
+    const position = Math.max(0, Math.min(limit, gallery.scrollLeft / step));
+    steel.style.transform = 'scaleX(' + (position + visible) / projects.length + ')';
+    const index = Math.round(position);
     if (index === first) return;
     first = index;
     const last = first + visible;
     const range = visible > 1 ? projectNumber(first + 1) + ' – ' + projectNumber(last) : projectNumber(last);
     count.innerHTML = range + ' <span>/ ' + projectNumber(projects.length) + '</span>';
-    controls.style.setProperty('--read', last / projects.length);
     earlier.setAttribute('aria-disabled', first === 0);
     later.setAttribute('aria-disabled', first === limit);
   }
 
+  function stopSlide() {
+    cancelAnimationFrame(frame);
+    destination = undefined;
+    gallery.classList.remove('gliding');
+  }
+
   function measure() {
+    stopSlide();
     const styles = getComputedStyle(gallery);
     visible = Math.min(projects.length, Number(styles.getPropertyValue('--columns')));
     limit = projects.length - visible;
     step = projects[0].getBoundingClientRect().width + parseFloat(styles.columnGap);
     controls.hidden = !limit;
-    first = destination = undefined;
+    first = undefined;
     update();
   }
 
-  function slide(index) {
+  // Keep native snapping suspended through the last frame. Restoring it at
+  // pointerup would jump back to the nearest card before the glide starts.
+  function slide(index, released = false) {
+    cancelAnimationFrame(frame);
+    const from = gallery.scrollLeft;
     destination = Math.max(0, Math.min(limit, index));
-    gallery.scrollTo({ left: destination * step, behavior: motion.matches ? 'smooth' : 'instant' });
+    const distance = destination * step - from;
+    if (!motion.matches || Math.abs(distance) < 1) {
+      gallery.scrollLeft = from + distance;
+      stopSlide();
+      update();
+      return;
+    }
+    gallery.classList.add('gliding');
+    const start = performance.now();
+    const duration = Math.min(540, (released ? 140 : 240) + 180 * Math.sqrt(Math.abs(distance) / step));
+    function advance(now) {
+      const t = Math.min(1, Math.max(0, (now - start) / duration));
+      // Carry a drag forward immediately, ease in on button and keyboard input.
+      const progress = released ? 1 - (1 - t) ** 3 : t * t * (6 - 8 * t + 3 * t * t);
+      gallery.scrollLeft = from + distance * progress;
+      if (t < 1) frame = requestAnimationFrame(advance);
+      else stopSlide();
+    }
+    frame = requestAnimationFrame(advance);
   }
 
   earlier.addEventListener('click', () => slide((destination ?? first) - 1));
   later.addEventListener('click', () => slide((destination ?? first) + 1));
   gallery.addEventListener('scroll', update, { passive: true });
-  for (const type of ['wheel', 'scrollend', 'focusin']) {
-    gallery.addEventListener(type, () => { destination = undefined; }, { passive: true });
-  }
+  gallery.addEventListener('wheel', stopSlide, { passive: true });
+  motion.addEventListener('change', stopSlide);
   gallery.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const index = projects.indexOf(event.target.closest('.project'));
@@ -179,8 +208,11 @@ function setupGallery() {
 
   // Touch and trackpad use native scrolling. Capture a mouse only after a horizontal drag.
   gallery.addEventListener('pointerdown', event => {
-    destination = undefined;
-    if (event.pointerType !== 'mouse' || event.button || event.target.closest('a')) return;
+    if (event.pointerType !== 'mouse' || event.button || event.target.closest('a')) {
+      stopSlide();
+      return;
+    }
+    cancelAnimationFrame(frame);
     drag = { start: event.clientX, left: gallery.scrollLeft, id: event.pointerId };
   });
   gallery.addEventListener('pointermove', event => {
@@ -189,7 +221,7 @@ function setupGallery() {
     if (!gallery.hasPointerCapture(event.pointerId)) {
       if (Math.abs(dx) < 6) return;
       gallery.setPointerCapture(event.pointerId);
-      gallery.classList.add('dragging');
+      gallery.classList.add('dragging', 'gliding');
     }
     gallery.scrollLeft = drag.left + dx;
   });
@@ -198,11 +230,14 @@ function setupGallery() {
     const delta = gallery.scrollLeft - drag.left;
     const start = Math.round(drag.left / step);
     drag = undefined;
-    if (!gallery.classList.contains('dragging')) return;
+    if (!gallery.classList.contains('dragging')) {
+      if (destination !== undefined) slide(first, true);
+      return;
+    }
     gallery.classList.remove('dragging');
     // A short, deliberate pull advances one card. Longer drags snap to the nearest.
     const move = Math.abs(delta) > 36 ? Math.max(1, Math.round(Math.abs(delta) / step)) : 0;
-    slide(start + Math.sign(delta) * move);
+    slide(start + Math.sign(delta) * move, true);
   }
   window.addEventListener('pointerup', endDrag);
   gallery.addEventListener('pointercancel', endDrag);
@@ -295,18 +330,6 @@ if (motion.matches && 'IntersectionObserver' in window) {
 
 const header = document.querySelector('header');
 let currentSection;
-document.addEventListener('click', event => {
-  if (!resume.contains(event.target) || event.target.closest('a')) resume.open = false;
-});
-document.addEventListener('focusin', event => {
-  if (!resume.contains(event.target)) resume.open = false;
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && resume.open) {
-    resume.open = false;
-    resume.querySelector('summary').focus();
-  }
-});
 
 // Ease section links only. Wheel, touch and keyboard scrolling stay native.
 let scrollFrame;
@@ -350,7 +373,7 @@ document.addEventListener('click', event => {
   scrollFrame = requestAnimationFrame(move);
 });
 
-const navLinks = document.querySelectorAll('nav a');
+const navLinks = document.querySelectorAll('nav a[href^="#"]');
 const sections = document.querySelectorAll('main section');
 function highlightChapter() {
   const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
