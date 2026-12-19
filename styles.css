@@ -782,7 +782,7 @@ footer a:last-child svg { transform: rotate(180deg); }
 .status { display: block; height: 26px; color: var(--pale); }
 footer { margin-top: 8vw; border-top: var(--rule); gap: 25px; padding-block: 28px; font-size: 15px; font-weight: 600; }
 footer a:last-child { margin-left: auto; }
-html:has(dialog[open]) { overflow: hidden; }
+html:has(dialog:modal) { overflow: hidden; }
 
 @media (max-width: 1100px) {
   .cover { margin-left: 6%; }
@@ -975,8 +975,17 @@ html:has(dialog[open]) { overflow: hidden; }
   isolation: isolate;
   z-index: 9;
 }
-.opening::backdrop { background: #070914; }
+.opening[open],.opening::backdrop { background: #070914; }
 .opening[open],.opening-active .opening { display: grid; }
+
+/* Keep the first paint covered even before the deferred script runs. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html:has(.opening[open]) { overflow: hidden; }
+  .opening[open] ~ :is(.skip,header,main) { visibility: hidden; }
+}
+@media (scripting: none), (prefers-reduced-motion: reduce) {
+  .opening[open] { display: none; }
+}
 .opening::before,.opening::after {
   content: "";
   position: absolute;

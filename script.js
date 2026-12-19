@@ -44,13 +44,26 @@ function playOpening(withSound) {
   cue.play().catch(() => { /* The visual opening works without audio. */ });
 }
 
-// Direct links, reduced motion and history restores bypass the entrance.
-if ((!location.hash || location.hash === '#home') && motion.matches &&
-    performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
-  opening.showModal?.();
+// Upgrade the HTML dialog without restarting its fade or reopening it
+// if the visitor already entered via the native form while JS loaded.
+if (opening.open) {
+  opening.removeAttribute('open');
+  if ((!location.hash || location.hash === '#home') && motion.matches &&
+      performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+    opening.showModal?.();
+  }
 }
 
 if (opening.open) {
+  // Fragment navigation can move focus out of the dialog after showModal().
+  if (location.hash === '#home') {
+    window.addEventListener('pageshow', () => {
+      if (opening.open && !opening.contains(document.activeElement)) {
+        opening.querySelector('button').focus({ preventScroll: true });
+      }
+    }, { once: true });
+  }
+
   cue.preload = 'auto';
   cue.volume = 0.64;
   opening.querySelector('form').addEventListener('submit', event => {
